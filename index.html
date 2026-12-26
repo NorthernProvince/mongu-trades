@@ -2246,5 +2246,168 @@
         initSupabase();
     })();
     </script>
+<!-- ===== ASSIGNMENTS: paste just before </body> ===== -->
+<script>
+/* Assignments add-on for the Student Result System. Load AFTER the main script. */
+(function () {
+  'use strict';
+  const URL_ = 'https://injvpbahfqltozrsqcmc.supabase.co';
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanZwYmFoZnFsdG96cnNxY21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MDM0MzIsImV4cCI6MjEwMzQ3OTQzMn0.JoGibO2fqrw7sbmBbQ55EUKONQl94cqPTmkqxNoiXXk';
+  const db = window.supabase.createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+  const MAX = 50 * 1024 * 1024;
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const today = () => new Date().toLocaleDateString('en-CA');
+
+  $('tabNav').insertAdjacentHTML('beforeend', '<button class="tab-btn" id="asgTab"><i class="fas fa-book-open"></i> Assignments</button>');
+  document.querySelector('.footer-note').insertAdjacentHTML('beforebegin', '<div class="section" id="asgSection"></div>');
+  document.head.insertAdjacentHTML('beforeend', '<style>@media print{#asgSection{display:none!important}}.asg-q{white-space:pre-wrap;margin:8px 0}#asgSection .field{margin-bottom:12px}#asgSection a{display:block;word-break:break-all}</style>');
+  const box = $('asgSection');
+
+  function user() {
+    try {
+      const s = JSON.parse(localStorage.getItem('iss_session'));
+      return s && Date.now() - s.t < 8 * 3600000 ? s.user : null;
+    } catch (e) { return null; }
+  }
+  function say(msg) {
+    $('toastMsg').textContent = msg;
+    $('globalToast').classList.add('show');
+    setTimeout(() => $('globalToast').classList.remove('show'), 4000);
+  }
+  const ok = r => { if (r.error) throw r.error; return r.data; };
+  const links = files => (files || []).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">📎 ${esc(f.name)}</a>`).join('');
+  const card = (title, body) => `<div class="card"><div class="card-header"><h2>${title}</h2></div>${body}</div>`;
+
+  async function upload(input) {
+    const out = [];
+    for (const f of input.files) {
+      if (f.size > MAX) throw new Error(f.name + ' is larger than 50 MB');
+      const path = Date.now() + '-' + Math.random().toString(36).slice(2) + '/' + f.name.replace(/[^\w.\-]/g, '_');
+      ok(await db.storage.from('assignments').upload(path, f));
+      out.push({ name: f.name, url: db.storage.from('assignments').getPublicUrl(path).data.publicUrl });
+    }
+    return out;
+  }
+
+  async function busy(btn, job) {
+    btn.disabled = true;
+    try { await job(); } catch (e) { say('Not saved: ' + e.message); }
+    btn.disabled = false;
+  }
+
+  async function classList() {
+    return ok(await db.from('classes').select('id, grade, stream, display_name').order('grade'))
+      .map(c => ({ id: String(c.id), name: c.display_name || c.grade + ' ' + c.stream }));
+  }
+
+  async function teacherView(u) {
+    const classes = await classList();
+    const subjects = [...$('teacherSubject').options].filter(o => o.value).map(o => `<option>${esc(o.value)}</option>`).join('');
+    const list = ok(await db.from('assignments').select('*, submissions(*)').eq('teacher_id', String(u.id)).order('created_at', { ascending: false }));
+
+    box.innerHTML = card('New assignment', `
+      <div class="grid-3">
+        <div class="field"><label>Class</label><select id="aClass">${classes.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>Subject</label><select id="aSubject">${subjects}</select></div>
+        <div class="field"><label>Due date (optional)</label><input type="date" id="aDue" min="${today()}"></div>
+      </div>
+      <div class="field"><label>Title</label><input id="aTitle"></div>
+      <div class="field"><label>Questions (type here, attach files, or both)</label><textarea id="aText" rows="6"></textarea></div>
+      <div class="field"><label>Files (any type, up to 50 MB each)</label><input type="file" id="aFiles" multiple></div>
+      <button class="btn btn-success" id="aPost">Post assignment</button>`) +
+      (list.length ? list.map(a => card(esc(a.title), `
+        <p>${esc(classes.find(c => c.id === a.class_id)?.name || a.class_id)}, ${esc(a.subject)}${a.due_date ? ', due ' + esc(a.due_date) : ''}</p>
+        <div class="asg-q">${esc(a.questions)}</div>${links(a.files)}
+        <details><summary>Answers received: ${a.submissions.length}</summary>
+        ${a.submissions.map(s => `<div class="result-card" data-sub="${s.id}"><strong>${esc(s.student_name)}</strong> (${esc(s.student_id)})
+          <div class="asg-q">${esc(s.answer)}</div>${links(s.files)}
+          <div class="field"><label>Mark</label><input class="mk" value="${esc(s.mark)}"></div>
+          <div class="field"><label>Feedback</label><textarea class="fb">${esc(s.feedback)}</textarea></div>
+          <button class="btn btn-sm save-mark">Save mark</button></div>`).join('')}
+        </details>
+        <button class="btn btn-sm btn-danger del" data-id="${a.id}">Delete assignment</button>`)).join('')
+        : card('Your assignments', '<p>Nothing posted yet. Use the form above.</p>'));
+
+    $('aPost').onclick = e => busy(e.target, async () => {
+      const title = $('aTitle').value.trim(), questions = $('aText').value.trim();
+      if (!$('aClass').value || !title || (!questions && !$('aFiles').files.length)) return say('Add a class, a title and the questions');
+      const files = await upload($('aFiles'));
+      ok(await db.from('assignments').insert({ teacher_id: String(u.id), class_id: $('aClass').value, subject: $('aSubject').value, title, questions, files, due_date: $('aDue').value || null }));
+      say('Assignment posted'); render(true);
+    });
+    box.querySelectorAll('.save-mark').forEach(b => b.onclick = () => busy(b, async () => {
+      const d = b.closest('[data-sub]');
+      ok(await db.from('submissions').update({ mark: d.querySelector('.mk').value, feedback: d.querySelector('.fb').value }).eq('id', d.dataset.sub));
+      say('Mark saved');
+    }));
+    box.querySelectorAll('.del').forEach(b => b.onclick = () => {
+      if (!confirm('Delete this assignment and all its answers?')) return;
+      busy(b, async () => { ok(await db.from('assignments').delete().eq('id', b.dataset.id)); render(true); });
+    });
+  }
+
+  async function studentView(u) {
+    const st = ok(await db.from('students').select('name, class, student_number').eq('student_number', u.id).maybeSingle());
+    if (!st) { box.innerHTML = card('Assignments', '<p>Student number not found. Sign out and enter it exactly as registered.</p>'); return; }
+    const cls = (await classList()).find(c => c.id === String(st.class) || c.name === st.class);
+    const ids = [String(st.class), cls?.id, cls?.name].filter(Boolean);
+    const list = ok(await db.from('assignments').select('*').in('class_id', ids).order('created_at', { ascending: false }));
+    const mine = ok(await db.from('submissions').select('*').eq('student_id', st.student_number));
+
+    box.innerHTML = list.length ? list.map(a => {
+      const s = mine.find(x => x.assignment_id === a.id);
+      const marked = s && (s.mark || s.feedback);
+      const closed = a.due_date && a.due_date < today();
+      return card(esc(a.title), `
+        <p>${esc(a.subject)}${a.due_date ? ', due ' + esc(a.due_date) : ''}</p>
+        <div class="asg-q">${esc(a.questions)}</div>${links(a.files)}
+        ${s ? `<p><span class="badge badge-success">Answer sent</span></p>${links(s.files)}` : ''}
+        ${marked ? `<p><strong>Mark:</strong> ${esc(s.mark)}</p><div class="asg-q">${esc(s.feedback)}</div><div class="asg-q">Your answer: ${esc(s.answer)}</div>`
+          : closed ? '<p><span class="badge badge-danger">Closed</span></p>'
+          : `<div data-a="${a.id}">
+            <div class="field"><label>Type your answer</label><textarea class="ans" rows="5">${esc(s?.answer)}</textarea></div>
+            <div class="field"><label>Or attach photos, documents, audio or video</label><input type="file" class="fl" multiple></div>
+            <button class="btn send">${s ? 'Replace answer' : 'Send answer'}</button></div>`}`);
+    }).join('') : card('Assignments', '<p>No assignments for your class yet.</p>');
+
+    box.querySelectorAll('.send').forEach(b => b.onclick = () => busy(b, async () => {
+      const d = b.closest('[data-a]'), answer = d.querySelector('.ans').value.trim(), input = d.querySelector('.fl');
+      const old = mine.find(x => x.assignment_id === Number(d.dataset.a));
+      if (!answer && !input.files.length && !old?.files?.length) return say('Type an answer or attach a file');
+      const row = { assignment_id: Number(d.dataset.a), student_id: st.student_number, student_name: st.name, answer, submitted_at: new Date().toISOString() };
+      if (input.files.length) row.files = await upload(input);
+      ok(await db.from('submissions').upsert(row, { onConflict: 'assignment_id,student_id' }));
+      say('Answer sent'); render(true);
+    }));
+  }
+
+  let shown = '';
+  async function render(force) {
+    if (!box.classList.contains('active')) return;
+    const u = user(), key = JSON.stringify(u);
+    if (!force && key === shown) return;
+    shown = key;
+    try {
+      if (u?.role === 'teacher') await teacherView(u);
+      else if (u?.role === 'student') await studentView(u);
+      else {
+        box.innerHTML = card('Assignments', '<p>Sign in as a student or teacher to see assignments.</p><button class="btn" id="aLogin">Sign in</button>');
+        $('aLogin').onclick = () => window.openLoginModal();
+      }
+    } catch (e) {
+      box.innerHTML = card('Assignments', `<p>Could not load: ${esc(e.message)}. Check your connection and that the setup SQL has been run.</p>`);
+    }
+  }
+
+  $('asgTab').onclick = () => {
+    document.querySelectorAll('.tab-btn, .section').forEach(el => el.classList.remove('active'));
+    $('asgTab').classList.add('active');
+    box.classList.add('active');
+    render(true);
+  };
+  setInterval(() => render(false), 1500); // picks up sign in / sign out
+})();
+</script>
 </body>
 </html>
