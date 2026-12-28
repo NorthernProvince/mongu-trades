@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title> Mongu Trades Secondary School </title>
     <meta name="theme-color" content="#1a237e">
-    <meta name="description" content=" Mongu Trades Secondary School  - CJ-DigitalProducts, Zambia.">
+    <meta name="description" content=" Mongu Trades Secondary School  - CJ-DiditalProducts, Zambia.">
 
     <script>
         try { window.va = window.va || function() { (window.vaq = window.vaq || []).push(arguments); }; } catch (e) {}
@@ -84,7 +84,6 @@
         .tab-nav .tab-btn { flex: 1; text-align: center; padding: 10px 14px; border-radius: 36px; font-weight: 600; font-size: 13px; color: var(--ink-soft); cursor: pointer; background: transparent; border: none; display: flex; align-items: center; justify-content: center; gap: 7px; transition: 0.16s ease; min-width: 80px; }
         .tab-nav .tab-btn.active { background: linear-gradient(135deg, #1a237e, #283593); color: #fff; box-shadow: var(--shadow-sm); }
         .tab-nav .tab-btn i { font-size: 14px; }
-        .tab-nav .tab-btn.hidden-tab { display: none; }
         .table-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
         .table-wrapper table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
         .table-wrapper table thead { background: linear-gradient(135deg, #1a237e, #283593); color: #fff; }
@@ -109,22 +108,22 @@
         .toast.error i { color: #E8898F; }
         .login-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
         .login-modal.active { display: flex; }
-        .login-modal .modal-content { background: #fff; border-radius: var(--radius-md); padding: 30px; max-width: 420px; width: 100%; box-shadow: var(--shadow-lg); animation: slideUp 0.3s ease; }
+        .login-modal .modal-content { background: #fff; border-radius: var(--radius-md); padding: 30px; max-width: 420px; width: 100%; box-shadow: var(--shadow-lg); animation: slideUp 0.3s ease; position: relative; }
         @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         .login-modal .modal-header { text-align: center; margin-bottom: 20px; }
         .login-modal .modal-header .modal-logo { width: 60px; height: 60px; margin: 0 auto 10px; border-radius: 50%; border: 2px solid var(--gold); overflow: hidden; background: #fff; padding: 4px; }
         .login-modal .modal-header .modal-logo img { width: 100%; height: 100%; object-fit: contain; }
         .login-modal .modal-header h2 { font-family: var(--font-display); color: var(--marian-blue); font-size: 20px; }
         .login-modal .modal-header p { color: var(--ink-faint); font-size: 13px; margin-top: 4px; }
-        .login-modal .close-btn { float: right; background: none; border: none; font-size: 24px; color: var(--ink-faint); cursor: pointer; }
+        .login-modal .close-btn { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 24px; color: var(--ink-faint); cursor: pointer; }
         .login-modal .close-btn:hover { color: var(--oxblood); }
+        .logout-section { background: var(--paper); padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
+        .logout-section .user-info { font-size: 13px; margin-bottom: 10px; color: var(--ink); font-weight: 600; }
         .login-floating-btn { position: fixed; bottom: 80px; right: 20px; z-index: 50; background: linear-gradient(135deg, #1a237e, #283593); color: #fff; border: none; border-radius: 50%; width: 56px; height: 56px; font-size: 20px; cursor: pointer; box-shadow: var(--shadow-md); transition: transform 0.2s ease, background 0.2s ease; display: flex; align-items: center; justify-content: center; }
         .login-floating-btn:hover { transform: scale(1.05); background: linear-gradient(135deg, #0d1b5e, #1a237e); }
         .login-floating-btn.logged-in { background: linear-gradient(135deg, #0f7b3a, #0a5e2b); }
-        .login-floating-btn.logged-in:hover { background: linear-gradient(135deg, #0a5e2b, #074a22); }
         .import-area { border: 2px dashed var(--border-strong); border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.3s ease; cursor: pointer; background: var(--paper); margin-top: 12px; }
         .import-area:hover { border-color: var(--marian-blue); background: var(--marian-blue-tint); }
-        .import-area.dragover { border-color: var(--gold); background: var(--gold-tint); }
         .import-area i { font-size: 40px; color: var(--marian-blue); margin-bottom: 10px; }
         .import-area h3 { font-family: var(--font-display); color: var(--ink); font-size: 16px; }
         .import-area p { color: var(--ink-faint); font-size: 13px; margin-top: 4px; }
@@ -134,9 +133,7 @@
         .import-preview table th { background: var(--marian-blue); color: #fff; padding: 8px 10px; text-align: left; position: sticky; top: 0; z-index: 2; }
         .import-preview table td { padding: 6px 10px; border-bottom: 1px solid var(--border); }
         .footer-note { font-size: 11px; color: var(--ink-faint); text-align: center; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border); letter-spacing: 0.3px; }
-        .result-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm); border-left: 4px solid var(--gold); }
         .score-input { width: 70px; padding: 6px 8px; border-radius: 8px; border: 1.5px solid var(--border); text-align: center; font-family: var(--font-body); font-size: 13px; }
-        .score-input:focus { border-color: var(--marian-blue); outline: none; box-shadow: 0 0 0 3px var(--marian-blue-tint); }
         .grade-display { font-weight: 600; padding: 2px 8px; border-radius: 20px; font-size: 12px; text-align: center; min-width: 30px; display: inline-block; }
         .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
         .admin-tabs .admin-tab { padding: 10px 20px; border-radius: 30px; background: var(--paper); border: 1px solid var(--border); cursor: pointer; font-weight: 600; font-size: 13px; color: var(--ink-soft); transition: all 0.2s; }
@@ -144,16 +141,9 @@
         .admin-tabs .admin-tab.active { background: var(--marian-blue); color: #fff; border-color: var(--marian-blue); }
         .admin-tab-content { display: none; }
         .admin-tab-content.active { display: block; }
-        .teacher-welcome { font-size: 14px; color: var(--ink-soft); }
-        .assignment-row { transition: background 0.2s; }
-        .assignment-row:hover { background: var(--marian-blue-tint); }
         .login-form { display: none; margin-top: 12px; }
         .login-form.active { display: block; }
         .login-form .field { margin-bottom: 12px; }
-        .login-form .btn-submit { margin-top: 4px; width: 100%; }
-        .btn-outline.btn-sm { padding: 10px 16px; font-size: 13px; border-radius: 30px; transition: all 0.2s ease; }
-        .btn-outline.btn-sm:hover { background: var(--marian-blue); color: #fff; border-color: var(--marian-blue); }
-        .btn-outline.btn-sm:active { transform: scale(0.97); }
         .role-selector { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
         .role-selector .btn { flex: 1; min-width: 80px; }
         .student-info-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 16px; background: var(--paper); border-radius: 12px; border: 1px solid var(--border); }
@@ -161,31 +151,6 @@
         .student-info-box .info-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-faint); font-weight: 600; }
         .student-info-box .info-item .value { font-size: 15px; color: var(--ink); font-weight: 600; }
         .student-info-box .info-item .value.class-badge { display: inline-block; background: var(--marian-blue-tint); color: var(--marian-blue); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; width: fit-content; }
-        @media (max-width: 480px) {
-            .topbar .brand h1 { font-size: 14px; }
-            .topbar .brand .school-logo { width: 45px; height: 45px; }
-            .topbar .seal { width: 35px; height: 35px; }
-            .card { padding: 14px; }
-            .tab-nav .tab-btn { font-size: 11px; padding: 8px 10px; min-width: 60px; }
-            .table-wrapper table { font-size: 11px; min-width: 450px; }
-            .table-wrapper table th, .table-wrapper table td { padding: 6px 8px; }
-            .topbar .brand .motto { font-size: 10px; }
-            .connection-status { bottom: 10px; right: 10px; font-size: 10px; padding: 6px 12px; }
-            .toast { bottom: 70px; font-size: 12px; padding: 10px 16px; }
-            .login-floating-btn { width: 48px; height: 48px; font-size: 17px; bottom: 70px; right: 12px; }
-            .score-input { width: 55px; font-size: 11px; padding: 4px 6px; }
-            .admin-tabs .admin-tab { font-size: 12px; padding: 8px 14px; }
-            .student-info-box { grid-template-columns: 1fr; }
-        }
-        @media print {
-            .topbar, .tab-nav, .no-print, .mary-bg, .connection-status, .login-modal, .login-floating-btn, .admin-tabs { display: none !important; }
-            .section { display: block !important; }
-            .card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; background: #fff !important; backdrop-filter: none !important; }
-            .table-wrapper { border: 1px solid #ddd !important; }
-            .table-wrapper table th { background: #333 !important; color: #fff !important; }
-            body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
-            @page { size: A4 landscape; margin: 8mm 10mm; }
-        }
     </style>
 </head>
 <body>
@@ -229,7 +194,7 @@
                         <label><i class="fas fa-id-card"></i> Student Number</label>
                         <input type="text" id="studentLoginNumber" placeholder="e.g. 2024-001">
                     </div>
-                    <button class="btn btn-primary btn-submit btn-block" onclick="studentLogin()">
+                    <button type="button" class="btn btn-primary btn-submit btn-block" onclick="studentLogin()">
                         <i class="fas fa-sign-in-alt"></i> View Results
                     </button>
                 </div>
@@ -243,7 +208,7 @@
                         <label><i class="fas fa-lock"></i> Password</label>
                         <input type="password" id="teacherLoginPassword" placeholder="Enter your password">
                     </div>
-                    <button class="btn btn-success btn-submit btn-block" onclick="teacherLogin()">
+                    <button type="button" class="btn btn-success btn-submit btn-block" id="teacherLoginSubmitBtn" onclick="teacherLogin()">
                         <i class="fas fa-sign-in-alt"></i> Sign In
                     </button>
                 </div>
@@ -253,18 +218,18 @@
                         <label><i class="fas fa-lock"></i> Admin Password</label>
                         <input type="password" id="adminLoginPassword" placeholder="Enter admin password">
                     </div>
-                    <button class="btn btn-danger btn-submit btn-block" onclick="adminLogin()">
+                    <button type="button" class="btn btn-danger btn-submit btn-block" id="adminLoginSubmitBtn" onclick="adminLogin()">
                         <i class="fas fa-sign-in-alt"></i> Sign In
                     </button>
                 </div>
                 <div class="role-selector">
-                    <button class="btn btn-outline btn-sm" onclick="showLoginForm('student')">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="showLoginForm('student')">
                         <i class="fas fa-user-graduate"></i> Student
                     </button>
-                    <button class="btn btn-outline btn-sm" onclick="showLoginForm('teacher')">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="showLoginForm('teacher')">
                         <i class="fas fa-chalkboard-teacher"></i> Teacher
                     </button>
-                    <button class="btn btn-outline btn-sm" onclick="showLoginForm('admin')">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="showLoginForm('admin')">
                         <i class="fas fa-user-shield"></i> Admin
                     </button>
                 </div>
@@ -274,9 +239,9 @@
 
     <div class="shell" id="app">
         <div class="tab-nav" id="tabNav">
-            <button class="tab-btn active" data-tab="student"><i class="fas fa-user-graduate"></i> Student</button>
-            <button class="tab-btn" data-tab="teacher" id="teacherTabBtn"><i class="fas fa-chalkboard-teacher"></i> Teacher</button>
-            <button class="tab-btn" data-tab="admin" id="adminTabBtn"><i class="fas fa-user-shield"></i> Admin</button>
+            <button type="button" class="tab-btn active" data-tab="student"><i class="fas fa-user-graduate"></i> Student</button>
+            <button type="button" class="tab-btn" data-tab="teacher" id="teacherTabBtn"><i class="fas fa-chalkboard-teacher"></i> Teacher</button>
+            <button type="button" class="tab-btn" data-tab="admin" id="adminTabBtn"><i class="fas fa-user-shield"></i> Admin</button>
         </div>
 
         <div class="section active" id="studentSection">
@@ -291,14 +256,14 @@
                 </div>
                 <div class="grid-2">
                     <div class="field"><label><i class="fas fa-calendar-year"></i> Year</label><select id="studentYear"><option value="">Select</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2039">2039</option></select></div>
-                    <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary btn-block" id="viewResultsBtn"><i class="fas fa-eye"></i> View Combined Report</button></div>
+                    <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-primary btn-block" id="viewResultsBtn"><i class="fas fa-eye"></i> View Combined Report</button></div>
                 </div>
             </div>
             <div id="studentResults" style="display:none;">
                 <div class="card"><div class="card-header"><h2><i class="fas fa-user-graduate"></i> Student Information</h2></div><div id="studentInfo"></div></div>
                 <div class="card">
                     <div class="card-header"><h2><i class="fas fa-list"></i> Combined Report (Mid Term & End Term)</h2>
-                    <button class="btn btn-sm btn-success no-print" id="downloadResultsBtn"><i class="fas fa-file-pdf"></i> Download PDF</button></div>
+                    <button type="button" class="btn btn-sm btn-success no-print" id="downloadResultsBtn"><i class="fas fa-file-pdf"></i> Download PDF</button></div>
                     <div id="resultsContent"></div>
                 </div>
             </div>
@@ -310,7 +275,7 @@
                 <div style="text-align:center;padding:40px 20px;">
                     <i class="fas fa-chalkboard-teacher" style="font-size:48px;color:var(--gold);margin-bottom:16px;display:block;"></i>
                     <p style="color:var(--ink-soft);margin-bottom:16px;">Restricted to registered teachers.</p>
-                    <button class="btn btn-primary" onclick="openLoginModal('teacher')"><i class="fas fa-sign-in-alt"></i> Login as Teacher</button>
+                    <button type="button" class="btn btn-primary" id="teacherPanelLoginBtn"><i class="fas fa-sign-in-alt"></i> Login as Teacher</button>
                 </div>
             </div>
             <div id="teacherContent" style="display:none;">
@@ -324,44 +289,16 @@
                     <div class="grid-3">
                         <div class="field"><label><i class="fas fa-calendar-year"></i> Year</label><select id="teacherYear"><option value="">Select</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2039">2039</option></select></div>
                         <div class="field"><label><i class="fas fa-tag"></i> Test Type</label><select id="teacherTestType"><option value="">Select</option><option value="test_1">Test 1</option><option value="mid_test">Mid Test</option><option value="end_term_test">End of Term Test</option></select></div>
-                        <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" id="loadStudentsBtn"><i class="fas fa-users"></i> Load Students</button></div>
+                        <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-primary" id="loadStudentsBtn"><i class="fas fa-users"></i> Load Students</button></div>
                     </div>
-                </div>
-                <div class="card" style="border-top-color: var(--oxblood);">
-                    <div class="card-header">
-                        <h2><i class="fas fa-file-excel" style="color:var(--oxblood);"></i> Import Results from Excel</h2>
-                        <span class="subtitle">Upload .xlsx / .xls with student numbers and scores</span>
-                    </div>
-                    <div class="grid-3" style="margin-bottom:12px;">
-                        <div class="field"><label><i class="fas fa-users"></i> Class</label><select id="teacherImportClass"><option value="">Select Class</option></select></div>
-                        <div class="field"><label><i class="fas fa-book"></i> Subject</label><select id="teacherImportSubject"><option value="">Select</option><option value="English">English</option><option value="Mathematics">Mathematics</option><option value="Biology">Biology</option><option value="Chemistry">Chemistry</option><option value="Physics">Physics</option><option value="History">History</option><option value="Geography">Geography</option><option value="Civic Education">Civic Education</option><option value="Zambian Languages">Zambian Languages</option><option value="Religious Education">Religious Education</option><option value="Commerce">Commerce</option><option value="Principles of Accounts">Principles of Accounts</option><option value="Agricultural Science">Agricultural Science</option><option value="ICT">ICT</option><option value="Home Economics">Home Economics</option><option value="Food and Nutrition">Food and Nutrition</option><option value="Computer Studies">Computer Studies</option><option value="Fashion and Fabrics">Fashion and Fabrics</option><option value="French">French</option><option value="Home Management">Home Management</option><option value="Literature in English">Literature in English</option><option value="Literature in Icibemba">Literature in Icibemba</option><option value="Music Arts">Music Arts</option><option value="Travel and Tourism">Travel and Tourism</option></select></div>
-                        <div class="field"><label><i class="fas fa-calendar-alt"></i> Term</label><select id="teacherImportTerm"><option value="">Select</option><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div>
-                    </div>
-                    <div class="grid-3">
-                        <div class="field"><label><i class="fas fa-calendar-year"></i> Year</label><select id="teacherImportYear"><option value="">Select</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2039">2039</option></select></div>
-                        <div class="field"><label><i class="fas fa-tag"></i> Test Type</label><select id="teacherImportTestType"><option value="">Select</option><option value="test_1">Test 1</option><option value="mid_test">Mid Test</option><option value="end_term_test">End of Term Test</option></select></div>
-                        <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" id="teacherImportLoadBtn"><i class="fas fa-sync"></i> Load & Preview</button></div>
-                    </div>
-                    <div class="import-area" id="teacherImportArea">
-                        <i class="fas fa-file-excel" style="color:var(--oxblood);"></i>
-                        <h3>Click or Drag & Drop Excel File</h3>
-                        <p>Required columns: <strong>Student Number</strong> and <strong>Score</strong></p>
-                        <input type="file" class="file-input" id="teacherFileInput" accept=".xlsx,.xls">
-                    </div>
-                    <div id="teacherImportPreview" class="import-preview" style="display:none;"></div>
-                    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-                        <button class="btn btn-success" id="teacherImportBtn" style="display:none;"><i class="fas fa-upload"></i> Import Results</button>
-                        <button class="btn btn-outline" id="teacherImportClearBtn" style="display:none;"><i class="fas fa-times"></i> Clear</button>
-                    </div>
-                    <div id="teacherImportStatus" style="margin-top:8px; font-size:13px; color:var(--ink-soft);"></div>
                 </div>
                 <div id="resultsEntry" style="display:none;">
                     <div class="card">
                         <div class="card-header">
                             <h2><i class="fas fa-edit"></i> Enter Results</h2>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button class="btn btn-sm btn-success" id="saveResultsBtn"><i class="fas fa-save"></i> Save All</button>
-                                <button class="btn btn-sm btn-primary" id="sendResultsSmsBtn"><i class="fas fa-sms"></i> Send Results SMS</button>
+                                <button type="button" class="btn btn-sm btn-success" id="saveResultsBtn"><i class="fas fa-save"></i> Save All</button>
+                                <button type="button" class="btn btn-sm btn-primary" id="sendResultsSmsBtn"><i class="fas fa-sms"></i> Send Results SMS</button>
                             </div>
                         </div>
                         <div class="table-wrapper">
@@ -379,7 +316,7 @@
                 <div style="text-align:center;padding:40px 20px;">
                     <i class="fas fa-user-shield" style="font-size:48px;color:var(--gold);margin-bottom:16px;display:block;"></i>
                     <p style="color:var(--ink-soft);margin-bottom:16px;">Administrators only.</p>
-                    <button class="btn btn-primary" onclick="openLoginModal('admin')"><i class="fas fa-sign-in-alt"></i> Login as Admin</button>
+                    <button type="button" class="btn btn-primary" id="adminPanelLoginBtn"><i class="fas fa-sign-in-alt"></i> Login as Admin</button>
                 </div>
             </div>
             <div id="adminContent" style="display:none;">
@@ -395,9 +332,8 @@
 
                 <div class="card">
                     <div class="admin-tabs" id="adminTabs2">
-                        <button class="admin-tab active" data-admintab="assignmentsTab2"><i class="fas fa-tasks"></i> Assignments</button>
-                        <button class="admin-tab" data-admintab="learnersTab2"><i class="fas fa-users"></i> Learners Work</button>
-                        <button class="admin-tab" data-admintab="analysisTab2"><i class="fas fa-chart-bar"></i> Analysis &amp; Reports</button>
+                        <button type="button" class="admin-tab active" data-admintab="assignmentsTab2"><i class="fas fa-tasks"></i> Assignments</button>
+                        <button type="button" class="admin-tab" data-admintab="learnersTab2"><i class="fas fa-users"></i> Learners Work</button>
                     </div>
 
                     <div id="assignmentsTab2" class="admin-tab-content active">
@@ -409,8 +345,8 @@
                                 <option value="English">English</option><option value="Mathematics">Mathematics</option><option value="Biology">Biology</option><option value="Chemistry">Chemistry</option><option value="Physics">Physics</option><option value="History">History</option><option value="Geography">Geography</option><option value="Civic Education">Civic Education</option><option value="Zambian Languages">Zambian Languages</option><option value="Religious Education">Religious Education</option><option value="Commerce">Commerce</option><option value="Principles of Accounts">Principles of Accounts</option><option value="Agricultural Science">Agricultural Science</option><option value="ICT">ICT</option><option value="Home Economics">Home Economics</option><option value="Food and Nutrition">Food and Nutrition</option><option value="Computer Studies">Computer Studies</option><option value="Fashion and Fabrics">Fashion and Fabrics</option><option value="French">French</option><option value="Home Management">Home Management</option><option value="Literature in English">Literature in English</option><option value="Literature in Icibemba">Literature in Icibemba</option><option value="Music Arts">Music Arts</option><option value="Travel and Tourism">Travel and Tourism</option>
                             </select></div>
                         </div>
-                        <div class="grid-3">
-                            <div class="field" style="justify-content:flex-end;"><button class="btn btn-success" id="assignTeacherBtn2"><i class="fas fa-plus"></i> Assign Teacher to Subject</button></div>
+                        <div class="grid-3" style="margin-top:12px;">
+                            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-success" id="assignTeacherBtn2"><i class="fas fa-plus"></i> Assign Teacher to Subject</button></div>
                         </div>
                         <div style="margin-top:12px;">
                             <div class="table-wrapper">
@@ -430,7 +366,7 @@
                             <div class="field"><label><i class="fas fa-users"></i> Class</label><select id="adminStudentClass2"><option value="">Select Class</option></select></div>
                             <div class="field"><label><i class="fas fa-phone"></i> Guardian Phone</label><input type="text" id="adminStudentPhone2" placeholder="e.g. 0971234567"></div>
                         </div>
-                        <button class="btn btn-success btn-block" id="addStudentBtn2" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Student</button>
+                        <button type="button" class="btn btn-success btn-block" id="addStudentBtn2" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Student</button>
                         <div style="margin-top:12px;">
                             <div class="table-wrapper">
                                 <table><thead><tr><th>#</th><th>Student Number</th><th>Name</th><th>Class</th><th>Phone</th><th>Action</th></tr></thead>
@@ -438,59 +374,16 @@
                             </div>
                         </div>
                     </div>
-
-                    <div id="analysisTab2" class="admin-tab-content">
-                        <div class="card-header"><h2><i class="fas fa-chart-bar"></i> Result Analysis &amp; Reports</h2><span class="subtitle">Generate class/subject performance analysis and download report sheets</span></div>
-                        <div class="grid-3">
-                            <div class="field"><label><i class="fas fa-users"></i> Class</label><select id="analysisClassSelect"><option value="">All Classes</option></select></div>
-                            <div class="field"><label><i class="fas fa-book"></i> Subject</label><select id="analysisSubjectSelect"><option value="">All Subjects</option>
-                                <option value="English">English</option><option value="Mathematics">Mathematics</option><option value="Biology">Biology</option><option value="Chemistry">Chemistry</option><option value="Physics">Physics</option><option value="History">History</option><option value="Geography">Geography</option><option value="Civic Education">Civic Education</option><option value="Zambian Languages">Zambian Languages</option><option value="Religious Education">Religious Education</option><option value="Commerce">Commerce</option><option value="Principles of Accounts">Principles of Accounts</option><option value="Agricultural Science">Agricultural Science</option><option value="ICT">ICT</option><option value="Home Economics">Home Economics</option><option value="Food and Nutrition">Food and Nutrition</option><option value="Computer Studies">Computer Studies</option><option value="Fashion and Fabrics">Fashion and Fabrics</option><option value="French">French</option><option value="Home Management">Home Management</option><option value="Literature in English">Literature in English</option><option value="Literature in Icibemba">Literature in Icibemba</option><option value="Music Arts">Music Arts</option><option value="Travel and Tourism">Travel and Tourism</option>
-                            </select></div>
-                            <div class="field"><label><i class="fas fa-tag"></i> Test Type</label><select id="analysisTestTypeSelect"><option value="">Select</option><option value="test_1">Test 1</option><option value="mid_test">Mid Test</option><option value="end_term_test">End of Term Test</option><option value="combined">Combined (All Tests)</option></select></div>
-                        </div>
-                        <div class="grid-3">
-                            <div class="field"><label><i class="fas fa-calendar-alt"></i> Term</label><select id="analysisTermSelect"><option value="">Select</option><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div>
-                            <div class="field"><label><i class="fas fa-calendar-year"></i> Year</label><select id="analysisYearSelect"><option value="">Select</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2039">2039</option></select></div>
-                            <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary btn-block" id="generateAnalysisBtn"><i class="fas fa-chart-line"></i> Generate Analysis</button></div>
-                        </div>
-
-                        <div id="analysisResultsArea" style="display:none;margin-top:20px;">
-                            <h3 id="analysisSummaryTitle" style="color:var(--marian-blue);font-family:var(--font-display);margin-bottom:12px;"></h3>
-                            <div class="grid-4" id="analysisStatCards" style="margin-bottom:20px;"></div>
-                            <div class="card" style="border-top-color: var(--gold);">
-                                <div class="card-header"><h2><i class="fas fa-chart-pie"></i> Grade Distribution</h2></div>
-                                <div id="analysisGradeDistribution"></div>
-                            </div>
-                            <div style="margin:16px 0;display:flex;gap:8px;flex-wrap:wrap;">
-                                <button class="btn btn-success no-print" id="analysisDownloadExcelBtn" style="display:none;"><i class="fas fa-file-excel"></i> Download Excel</button>
-                                <button class="btn btn-outline no-print" id="analysisDownloadPdfBtn" style="display:none;"><i class="fas fa-file-pdf"></i> Download PDF</button>
-                            </div>
-                            <div class="table-wrapper"><table id="analysisTable"></table></div>
-                        </div>
-                    </div>
                 </div>
 
-                <div class="card" style="border-top-color: var(--oxblood);">
-                    <div class="card-header"><h2><i class="fas fa-user-plus" style="color:var(--oxblood);"></i> Bulk Register Students</h2><span class="subtitle">Upload Excel with student numbers & names</span></div>
+                <div class="card">
+                    <div class="card-header"><h2><i class="fas fa-user-plus"></i> Add Teacher</h2></div>
                     <div class="grid-3">
-                        <div class="field"><label><i class="fas fa-users"></i> Default Class</label><select id="bulkClassSelect"><option value="">Select Class</option></select></div>
-                        <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" id="bulkRegisterTemplateBtn" style="width:100%;"><i class="fas fa-download"></i> Template</button></div>
-                        <div class="field" style="justify-content:flex-end;"><button class="btn btn-warning" id="bulkRegisterBtn" style="width:100%;"><i class="fas fa-upload"></i> Register</button></div>
-                    </div>
-                    <div class="import-area" id="bulkImportArea" style="margin-top:8px;"><i class="fas fa-file-excel" style="color:var(--oxblood);"></i><h3>Click or Drag Excel</h3><p>Required: Student Number, Name</p><input type="file" class="file-input" id="bulkFileInput" accept=".xlsx,.xls"></div>
-                    <div id="bulkImportPreview" class="import-preview" style="display:none;"></div>
-                    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-success" id="bulkConfirmImportBtn" style="display:none;"><i class="fas fa-check-circle"></i> Confirm</button><button class="btn btn-outline" id="bulkClearPreviewBtn" style="display:none;"><i class="fas fa-times"></i> Clear</button></div>
-                    <div id="bulkImportStatus" style="margin-top:8px; font-size:13px; color:var(--ink-soft);"></div>
-                </div>
-
-                <div class="grid-2">
-                    <div class="card">
-                        <div class="card-header"><h2><i class="fas fa-user-plus"></i> Add Teacher</h2></div>
                         <div class="field"><label>Name</label><input type="text" id="adminTeacherName" placeholder="e.g. John Banda"></div>
                         <div class="field"><label>Username</label><input type="text" id="adminTeacherUsername" placeholder="******"></div>
                         <div class="field"><label>Password</label><input type="password" id="adminTeacherPassword" placeholder="Enter password"></div>
-                        <button class="btn btn-success btn-block" id="addTeacherBtn" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Teacher</button>
                     </div>
+                    <button type="button" class="btn btn-success btn-block" id="addTeacherBtn" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Teacher</button>
                 </div>
 
                 <div class="card" style="border-top-color: var(--marian-blue);">
@@ -500,9 +393,7 @@
                     </div>
                     <div class="table-wrapper">
                         <table>
-                            <thead>
-                                <tr><th>#</th><th>Student</th><th>Phone</th><th>Subject</th><th>Status</th><th>Sent At</th></tr>
-                            </thead>
+                            <thead><tr><th>#</th><th>Student</th><th>Phone</th><th>Subject</th><th>Status</th><th>Sent At</th></tr></thead>
                             <tbody id="smsLogTableBody">
                                 <tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No SMS sent yet.</td></tr>
                             </tbody>
@@ -517,11 +408,11 @@
                         <tbody id="classesTableBody"><tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">Loading...</td></tr></tbody></table>
                     </div>
                     <div style="margin-top:16px;">
-                        <div class="grid-3">
+                        <div class="grid-2">
                             <div class="field"><label><i class="fas fa-graduation-cap"></i> Grade</label><select id="newClassGrade"><option value="">Select</option><option value="Form1">Form 1</option><option value="Form2">Form 2</option><option value="Form3">Form 3</option><option value="Form4">Form 4</option><option value="Grade10">Grade 10</option><option value="Grade11">Grade 11</option><option value="Grade12">Grade 12</option></select></div>
                             <div class="field"><label><i class="fas fa-layer-group"></i> Stream</label><select id="newClassStream"><option value="">Select</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
                         </div>
-                        <button class="btn btn-success btn-block" id="addClassBtn"><i class="fas fa-plus"></i> Add Class</button>
+                        <button type="button" class="btn btn-success btn-block" id="addClassBtn" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Class</button>
                     </div>
                 </div>
             </div>
@@ -563,22 +454,10 @@
             { id: 'Grade12_A', display: 'Grade 12 A' }, { id: 'Grade12_B', display: 'Grade 12 B' }, { id: 'Grade12_C', display: 'Grade 12 C' }, { id: 'Grade12_D', display: 'Grade 12 D' }
         ];
 
-        const SUBJECTS = [
-            'English', 'Mathematics', 'Biology', 'Chemistry', 'Physics', 'History', 'Geography',
-            'Civic Education', 'Zambian Languages', 'Religious Education', 'Commerce',
-            'Principles of Accounts', 'Agricultural Science', 'ICT',
-            'Home Economics', 'Food and Nutrition', 'Computer Studies', 'Fashion and Fabrics',
-            'French', 'Home Management', 'Literature in English', 'Literature in Icibemba',
-            'Music Arts', 'Travel and Tourism'
-        ];
-
         let supabaseClient = null;
         let currentUser = null;
         let isConnected = false;
-        let bulkData = null;
-        let teacherImportData = null;
         let currentSchoolCode = 'LGSS';
-        let currentAnalysisData = null;
         let CLASS_CACHE = {};
         let CLASS_LIST = [];
         let phoneCache = {};
@@ -632,19 +511,6 @@
         const teacherContent = document.getElementById('teacherContent');
         const teacherNameDisplay = document.getElementById('teacherNameDisplay');
 
-        const teacherImportClass = document.getElementById('teacherImportClass');
-        const teacherImportSubject = document.getElementById('teacherImportSubject');
-        const teacherImportTerm = document.getElementById('teacherImportTerm');
-        const teacherImportYear = document.getElementById('teacherImportYear');
-        const teacherImportTestType = document.getElementById('teacherImportTestType');
-        const teacherImportLoadBtn = document.getElementById('teacherImportLoadBtn');
-        const teacherImportArea = document.getElementById('teacherImportArea');
-        const teacherFileInput = document.getElementById('teacherFileInput');
-        const teacherImportPreview = document.getElementById('teacherImportPreview');
-        const teacherImportBtn = document.getElementById('teacherImportBtn');
-        const teacherImportClearBtn = document.getElementById('teacherImportClearBtn');
-        const teacherImportStatus = document.getElementById('teacherImportStatus');
-
         const assignTeacherSelect2 = document.getElementById('assignTeacherSelect2');
         const assignClassSelect2 = document.getElementById('assignClassSelect2');
         const assignSubjectSelect2 = document.getElementById('assignSubjectSelect2');
@@ -671,38 +537,11 @@
         const newClassStream = document.getElementById('newClassStream');
         const addClassBtn = document.getElementById('addClassBtn');
 
-        const bulkClassSelect = document.getElementById('bulkClassSelect');
-        const bulkImportArea = document.getElementById('bulkImportArea');
-        const bulkFileInput = document.getElementById('bulkFileInput');
-        const bulkImportPreview = document.getElementById('bulkImportPreview');
-        const bulkConfirmImportBtn = document.getElementById('bulkConfirmImportBtn');
-        const bulkClearPreviewBtn = document.getElementById('bulkClearPreviewBtn');
-        const bulkImportStatus = document.getElementById('bulkImportStatus');
-        const bulkRegisterTemplateBtn = document.getElementById('bulkRegisterTemplateBtn');
-        const bulkRegisterBtn = document.getElementById('bulkRegisterBtn');
-
-        const analysisClassSelect = document.getElementById('analysisClassSelect');
-        const analysisSubjectSelect = document.getElementById('analysisSubjectSelect');
-        const analysisTestTypeSelect = document.getElementById('analysisTestTypeSelect');
-        const analysisTermSelect = document.getElementById('analysisTermSelect');
-        const analysisYearSelect = document.getElementById('analysisYearSelect');
-        const generateAnalysisBtn = document.getElementById('generateAnalysisBtn');
-        const analysisResultsArea = document.getElementById('analysisResultsArea');
-        const analysisSummaryTitle = document.getElementById('analysisSummaryTitle');
-        const analysisStatCards = document.getElementById('analysisStatCards');
-        const analysisGradeDistribution = document.getElementById('analysisGradeDistribution');
-        const analysisTable = document.getElementById('analysisTable');
-        const analysisDownloadExcelBtn = document.getElementById('analysisDownloadExcelBtn');
-        const analysisDownloadPdfBtn = document.getElementById('analysisDownloadPdfBtn');
-
         const SCHOOL_CONFIG = {
             schools: {
-                'LGSS': { code:'LGSS', name:' Mongu Trades Secondary School ', motto:'Student Result System', logo:'coat-arms.png', theme:{primary:'#1a237e',secondary:'#B8862E'}, location:'CJ-DigitalProducts' },
-                'SMS':  { code:'SMS',  name:"St. Mary's Secondary School", motto:'Excellence Through Faith', logo:'coat-arms.png', theme:{primary:'#8B0000',secondary:'#DAA520'}, location:'Lusaka District' },
-                'NPS':  { code:'NPS',  name:'Northern Province School',  motto:'Knowledge is Power', logo:'coat-arms.png', theme:{primary:'#006400',secondary:'#FFD700'}, location:'Northern Province' }
+                'LGSS': { code:'LGSS', name:' Mongu Trades Secondary School ', motto:'Student Result System', logo:'coat-arms.png', theme:{primary:'#1a237e',secondary:'#B8862E'}, location:'CJ-DigitalProducts' }
             }
         };
-
         function getCurrentSchool() { return SCHOOL_CONFIG.schools[currentSchoolCode] || SCHOOL_CONFIG.schools['LGSS']; }
 
         function applySchoolBranding() {
@@ -715,25 +554,6 @@
             logoImg.dataset.fbIndex = '0';
             document.documentElement.style.setProperty('--marian-blue', school.theme.primary);
             document.documentElement.style.setProperty('--gold', school.theme.secondary);
-            const footer = document.querySelector('.footer-note');
-            if (footer) footer.textContent = `${school.name} · ${school.location} · Under ICT © 2026`;
-            document.title = school.name;
-        }
-
-        function setupAdminTabs() {
-            const tabs = document.querySelectorAll('#adminTabs2 .admin-tab');
-            const contents = ['assignmentsTab2','learnersTab2','analysisTab2'];
-            tabs.forEach(tab => {
-                if (tab.dataset.bound === 'true') return;
-                tab.dataset.bound = 'true';
-                tab.addEventListener('click', function() {
-                    const target = this.dataset.admintab;
-                    tabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    contents.forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('active'); });
-                    const targetEl = document.getElementById(target); if (targetEl) targetEl.classList.add('active');
-                });
-            });
         }
 
         function showToast(msg, isError = false) {
@@ -766,7 +586,7 @@
         function updateLoginUI() {
             if (currentUser) {
                 logoutSection.style.display = 'block';
-                if (loginOptions) loginOptions.style.display = 'none';
+                loginOptions.style.display = 'none';
                 let displayName = 'User';
                 if (currentUser.role === 'student') displayName = 'Student: ' + currentUser.id;
                 else if (currentUser.role === 'teacher') displayName = 'Teacher: ' + (currentUser.name || currentUser.id);
@@ -776,11 +596,35 @@
                 loginFloatingBtn.classList.add('logged-in');
             } else {
                 logoutSection.style.display = 'none';
-                if (loginOptions) loginOptions.style.display = 'block';
+                loginOptions.style.display = 'block';
                 loginFloatingBtn.innerHTML = '<i class="fas fa-user-circle"></i>';
                 loginFloatingBtn.classList.remove('logged-in');
             }
         }
+
+        // ===== FIX: Tab switching logic =====
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+            const sec = document.getElementById(tabName + 'Section');
+            if (btn) btn.classList.add('active');
+            if (sec) sec.classList.add('active');
+            try { localStorage.setItem(TAB_KEY, tabName); } catch(e){}
+        }
+        window.switchTab = switchTab;
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                switchTab(this.dataset.tab);
+            });
+        });
+
+        // ===== FIX: Panel login buttons =====
+        const teacherPanelLoginBtn = document.getElementById('teacherPanelLoginBtn');
+        if (teacherPanelLoginBtn) teacherPanelLoginBtn.addEventListener('click', () => openLoginModal('teacher'));
+        const adminPanelLoginBtn = document.getElementById('adminPanelLoginBtn');
+        if (adminPanelLoginBtn) adminPanelLoginBtn.addEventListener('click', () => openLoginModal('admin'));
 
         closeLoginModal.addEventListener('click', () => loginModal.classList.remove('active'));
         loginModal.addEventListener('click', e => { if (e.target === loginModal) loginModal.classList.remove('active'); });
@@ -798,7 +642,7 @@
             teacherContent.style.display = 'none';
             adminLocked.style.display = 'block';
             adminContent.style.display = 'none';
-            document.querySelector('.tab-btn[data-tab="student"]').click();
+            switchTab('student');
         }
 
         function studentLogin() {
@@ -809,13 +653,24 @@
             showToast('✅ Logged in as student: ' + id);
             loginModal.classList.remove('active');
             updateLoginUI();
-            document.querySelector('.tab-btn[data-tab="student"]').click();
+            switchTab('student');
             document.getElementById('studentNumber').value = id;
             if (!studentTerm.value) studentTerm.value = '1';
             if (!studentYear.value) studentYear.value = '2025';
             setTimeout(() => viewResultsBtn.click(), 120);
         }
         window.studentLogin = studentLogin;
+
+        async function hashPassword(password) {
+            if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+                try {
+                    const data = new TextEncoder().encode(password);
+                    const hash = await crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
+                } catch (e) {}
+            }
+            return password; // fallback if crypto unavailable
+        }
 
         async function teacherLogin() {
             const username = document.getElementById('teacherLoginUsername').value.trim();
@@ -824,7 +679,7 @@
             if (!password) { showToast('⚠️ Please enter your password', true); return; }
             if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
 
-            const loginBtn = document.querySelector('#teacherLoginForm .btn-submit');
+            const loginBtn = document.getElementById('teacherLoginSubmitBtn');
             loginBtn.disabled = true;
             loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
 
@@ -839,8 +694,7 @@
                 else if (teacher.password) {
                     passwordOk = (teacher.password === password);
                     if (passwordOk) {
-                        supabaseClient.from('teachers').update({ password_hash: hashedInput }).eq('id', teacher.id)
-                            .then(() => {}).catch(() => {});
+                        supabaseClient.from('teachers').update({ password_hash: hashedInput }).eq('id', teacher.id).then(() => {}).catch(() => {});
                     }
                 }
                 if (!passwordOk) { showToast('❌ Invalid password', true); return; }
@@ -854,11 +708,9 @@
                 teacherContent.style.display = 'block';
                 await loadClassesIntoCache();
                 populateClassDropdowns();
-                populateImportClassDropdowns();
-                document.querySelector('.tab-btn[data-tab="teacher"]').click();
+                switchTab('teacher');
                 teacherNameDisplay.textContent = 'Welcome, ' + teacher.name;
             } catch (err) {
-                console.error('❌ Login error:', err);
                 showToast('❌ Error: ' + err.message, true);
             } finally {
                 loginBtn.disabled = false;
@@ -866,78 +718,6 @@
             }
         }
         window.teacherLogin = teacherLogin;
-
-        function sha256Fallback(ascii) {
-            function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
-            const mp = Math.pow;
-            const maxWord = mp(2, 32);
-            let result = '';
-            const words = [];
-            const asciiBitLength = ascii.length * 8;
-            const hash = sha256Fallback.h = sha256Fallback.h || [];
-            const k = sha256Fallback.k = sha256Fallback.k || [];
-            let primeCounter = k.length;
-            const isComposite = {};
-            for (let candidate = 2; primeCounter < 64; candidate++) {
-                if (!isComposite[candidate]) {
-                    for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-                    hash[primeCounter] = (mp(candidate, 0.5) * maxWord) | 0;
-                    k[primeCounter++] = (mp(candidate, 1/3) * maxWord) | 0;
-                }
-            }
-            ascii += '\x80';
-            while (ascii.length % 64 - 56) ascii += '\x00';
-            for (let i = 0; i < ascii.length; i++) {
-                const j = ascii.charCodeAt(i);
-                if (j >> 8) return '';
-                words[i >> 2] |= j << ((3 - i) % 4) * 8;
-            }
-            words[words.length] = (asciiBitLength / maxWord) | 0;
-            words[words.length] = asciiBitLength;
-            for (let j = 0; j < words.length;) {
-                const w = words.slice(j, j += 16);
-                const oldHash = hash.slice(0);
-                hash.length = 8;
-                for (let i = 0; i < 64; i++) {
-                    const w15 = w[i - 15], w2 = w[i - 2];
-                    const a = hash[0], e = hash[4];
-                    const temp1 = hash[7]
-                        + (rr(e,6) ^ rr(e,11) ^ rr(e,25))
-                        + ((e & hash[5]) ^ ((~e) & hash[6]))
-                        + k[i]
-                        + (w[i] = (i < 16) ? w[i] : (
-                            w[i-16]
-                            + (rr(w15,7) ^ rr(w15,18) ^ (w15 >>> 3))
-                            + w[i-7]
-                            + (rr(w2,17) ^ rr(w2,19) ^ (w2 >>> 10))
-                        ) | 0);
-                    const temp2 = (rr(a,2) ^ rr(a,13) ^ rr(a,22))
-                        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-                    hash.unshift((temp1 + temp2) | 0);
-                    hash[4] = (hash[4] + temp1) | 0;
-                    hash.length = 8;
-                }
-                for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-            }
-            for (let i = 0; i < 8; i++) {
-                for (let j = 3; j + 1; j--) {
-                    const b = (hash[i] >> (j * 8)) & 255;
-                    result += ((b < 16) ? 0 : '') + b.toString(16);
-                }
-            }
-            return result;
-        }
-
-        async function hashPassword(password) {
-            if (window.crypto && window.crypto.subtle && window.isSecureContext) {
-                try {
-                    const data = new TextEncoder().encode(password);
-                    const hash = await crypto.subtle.digest('SHA-256', data);
-                    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
-                } catch (e) { console.warn('crypto.subtle failed', e); }
-            }
-            return sha256Fallback(password);
-        }
 
         async function adminLogin() {
             const pass = document.getElementById('adminLoginPassword').value.trim();
@@ -957,20 +737,17 @@
                 updateLoginUI();
                 adminLocked.style.display = 'none';
                 adminContent.style.display = 'block';
-                document.querySelector('.tab-btn[data-tab="admin"]').click();
+                switchTab('admin');
                 await loadClassesIntoCache();
                 loadAdminStats();
                 loadClasses();
-                populateBulkClassDropdown();
                 populateAdminDropdowns();
-                populateAnalysisClassDropdown();
                 loadAssignments();
                 loadStudents();
                 loadSmsLog();
                 setupAdminTabs();
             } catch (err) {
                 showToast('❌ Error: ' + err.message, true);
-                console.error('Admin login error:', err);
             }
         }
         window.adminLogin = adminLogin;
@@ -991,22 +768,6 @@
             }
         }
 
-        async function ensureClassesExist() {
-            if (!supabaseClient || !isConnected) return;
-            try {
-                const { data: existing, error } = await supabaseClient.from('classes').select('grade, stream');
-                if (error) { console.warn('Cannot read classes:', error.message); return; }
-                const existingKeys = new Set((existing || []).map(c => `${(c.grade||'').trim()}|${(c.stream||'').trim()}`));
-                const toInsert = CLASS_DEFINITIONS.map(c => {
-                    const parts = c.id.split('_');
-                    return { grade: parts[0], stream: parts[1], display_name: c.display };
-                }).filter(r => !existingKeys.has(`${r.grade}|${r.stream}`));
-                if (toInsert.length === 0) return;
-                const { error: insErr } = await supabaseClient.from('classes').insert(toInsert);
-                if (insErr) console.warn('Could not insert classes:', insErr.message);
-            } catch (e) { console.error('ensureClassesExist error:', e); }
-        }
-
         async function loadClassesIntoCache() {
             if (!supabaseClient || !isConnected) return;
             try {
@@ -1014,7 +775,6 @@
                 if (error) throw error;
                 applyClassData(data);
             } catch (e) {
-                console.error('Error loading class cache:', e);
                 applyClassData(null);
             }
         }
@@ -1047,29 +807,11 @@
         }
 
         function populateClassDropdowns() { fillClassDropdown(teacherClass, 'Select Class'); fillClassDropdown(adminStudentClass2, 'Select Class'); }
-        function populateImportClassDropdowns() { fillClassDropdown(teacherImportClass, 'Select Class'); }
-        function populateBulkClassDropdown() { fillClassDropdown(bulkClassSelect, 'Select Class'); }
-        function populateAnalysisClassDropdown() {
-            if (!analysisClassSelect) return;
-            analysisClassSelect.innerHTML = '<option value="">All Classes</option>';
-            const dbClasses = CLASS_LIST.filter(c => !String(c.id).includes('_'));
-            const legacyClasses = CLASS_LIST.filter(c => String(c.id).includes('_'));
-            const source = dbClasses.length > 0 ? dbClasses : legacyClasses;
-            source.forEach(c => {
-                const o = document.createElement('option');
-                o.value = String(c.id); o.textContent = c.display;
-                analysisClassSelect.appendChild(o);
-            });
-        }
         function populateAdminDropdowns() {
             fillClassDropdown(assignClassSelect2, 'Select Class');
-            if (!supabaseClient || !isConnected) {
-                if (assignTeacherSelect2) assignTeacherSelect2.innerHTML = '<option value="">Select Teacher</option>';
-                return;
-            }
+            if (!supabaseClient || !isConnected) return;
             supabaseClient.from('teachers').select('id, name').order('name')
-                .then(({ data, error }) => {
-                    if (error) throw error;
+                .then(({ data }) => {
                     if (assignTeacherSelect2) {
                         assignTeacherSelect2.innerHTML = '<option value="">Select Teacher</option>';
                         (data || []).forEach(t => {
@@ -1078,44 +820,42 @@
                             assignTeacherSelect2.appendChild(o);
                         });
                     }
-                })
-                .catch(err => console.error('Error loading teachers:', err));
+                }).catch(()=>{});
+        }
+
+        function setupAdminTabs() {
+            const tabs = document.querySelectorAll('#adminTabs2 .admin-tab');
+            const contents = ['assignmentsTab2','learnersTab2'];
+            tabs.forEach(tab => {
+                if (tab.dataset.bound === 'true') return;
+                tab.dataset.bound = 'true';
+                tab.addEventListener('click', function() {
+                    const target = this.dataset.admintab;
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    contents.forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('active'); });
+                    const targetEl = document.getElementById(target); if (targetEl) targetEl.classList.add('active');
+                });
+            });
         }
 
         function initSupabase() {
-            try {
-                const savedSchool = localStorage.getItem('selectedSchool');
-                if (savedSchool && SCHOOL_CONFIG.schools[savedSchool]) currentSchoolCode = savedSchool;
-                applySchoolBranding();
-
-                if (typeof window.supabase === 'undefined' || !window.supabase.createClient) {
-                    setConnectionStatus('offline', 'Error');
-                    showToast('⚠️ Supabase library not loaded. Please refresh.', true);
-                    return;
-                }
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-                    auth: { persistSession:false, autoRefreshToken:false, detectSessionInUrl:false }
-                });
-                supabaseClient.from('students').select('id', { count:'exact', head:true })
-                    .then(({ data, error }) => {
-                        if (error) {
-                            setConnectionStatus('offline', 'Error');
-                            showToast('❌ Database connection failed: ' + error.message, true);
-                            return;
-                        }
-                        isConnected = true;
-                        setConnectionStatus('online', 'Connected');
-                        showToast('✅ Database connected');
-                        ensureClassesExist().finally(() => loadAllData());
-                    })
-                    .catch(err => {
-                        setConnectionStatus('offline', 'Error');
-                        showToast('❌ Cannot connect to database: ' + err.message, true);
-                    });
-            } catch (e) {
+            applySchoolBranding();
+            if (typeof window.supabase === 'undefined' || !window.supabase.createClient) {
                 setConnectionStatus('offline', 'Error');
-                showToast('❌ Initialization error: ' + e.message, true);
+                return;
             }
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                auth: { persistSession:false, autoRefreshToken:false, detectSessionInUrl:false }
+            });
+            supabaseClient.from('students').select('id', { count:'exact', head:true })
+                .then(({ error }) => {
+                    if (error) { setConnectionStatus('offline', 'Error'); return; }
+                    isConnected = true;
+                    setConnectionStatus('online', 'Connected');
+                    loadAllData();
+                })
+                .catch(() => setConnectionStatus('offline', 'Error'));
         }
 
         function restoreSession() {
@@ -1128,19 +868,16 @@
                 teacherContent.style.display = 'block';
                 teacherNameDisplay.textContent = 'Welcome, ' + (u.name || 'Teacher');
                 populateClassDropdowns();
-                populateImportClassDropdowns();
+                switchTab('teacher');
             } else if (u.role === 'admin') {
                 adminLocked.style.display = 'none';
                 adminContent.style.display = 'block';
-                loadAdminStats(); loadClasses(); loadAssignments(); loadStudents(); loadSmsLog();
+                loadAdminStats(); loadClasses(); loadAssignments(); loadStudents(); loadSmsLog(); setupAdminTabs();
+                switchTab('admin');
             } else if (u.role === 'student') {
                 studentNumber.value = u.id;
+                switchTab('student');
             }
-            let tab = null;
-            try { tab = localStorage.getItem(TAB_KEY); } catch (e) {}
-            if (!tab) tab = u.role;
-            const btn = document.querySelector('.tab-btn[data-tab="' + tab + '"]');
-            if (btn) btn.click();
         }
 
         async function loadAllData() {
@@ -1148,10 +885,7 @@
             loadAdminStats();
             loadClasses();
             populateClassDropdowns();
-            populateBulkClassDropdown();
-            populateImportClassDropdowns();
             populateAdminDropdowns();
-            populateAnalysisClassDropdown();
             loadAssignments();
             loadStudents();
             updateLoginUI();
@@ -1166,211 +900,138 @@
                 totalStudents.textContent = sc || 0;
                 const { count: tc } = await supabaseClient.from('teachers').select('*', { count:'exact', head:true });
                 totalTeachers.textContent = tc || 0;
-                totalSubjects.textContent = SUBJECTS.length;
+                totalSubjects.textContent = '24';
                 const { count: rc } = await supabaseClient.from('results').select('*', { count:'exact', head:true });
                 totalResults.textContent = rc || 0;
-            } catch (e) { console.error('Error loading stats:', e); }
+            } catch (e) {}
         }
 
         async function loadClasses() {
             if (!supabaseClient || !isConnected) return;
             try {
-                const { data, error } = await supabaseClient.from('classes').select('*').order('grade', { ascending:true });
-                if (error) throw error;
-                applyClassData(data);
-                populateClassDropdowns();
-                populateImportClassDropdowns();
-                populateBulkClassDropdown();
-                populateAnalysisClassDropdown();
-                fillClassDropdown(assignClassSelect2, 'Select Class');
+                const { data } = await supabaseClient.from('classes').select('*').order('grade', { ascending:true });
                 if (!data || data.length === 0) {
-                    classesTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No classes yet — add one below.</td></tr>`;
+                    classesTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No classes yet.</td></tr>`;
                     return;
                 }
-                let html = '';
-                data.forEach((c, i) => {
-                    const displayName = c.display_name || `${c.grade} ${c.stream}`;
-                    html += `<tr data-class-id="${c.id}">
-                        <td>${i+1}</td>
-                        <td><strong>${displayName}</strong></td>
-                        <td>${c.grade || ''}</td>
-                        <td>${c.stream || ''}</td>
-                        <td class="student-count">...</td>
-                        <td><button class="btn btn-sm btn-danger" onclick="window.deleteClass('${c.id}')"><i class="fas fa-trash"></i></button></td>
-                    </tr>`;
-                });
-                classesTableBody.innerHTML = html;
+                classesTableBody.innerHTML = data.map((c, i) => `<tr data-class-id="${c.id}"><td>${i+1}</td><td><strong>${c.display_name || (c.grade+' '+c.stream)}</strong></td><td>${c.grade||''}</td><td>${c.stream||''}</td><td class="student-count">...</td><td><button type="button" class="btn btn-sm btn-danger" onclick="window.deleteClass('${c.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('');
                 data.forEach(c => {
                     supabaseClient.from('students').select('id', { count:'exact', head:true }).eq('class', String(c.id))
                         .then(({ count }) => {
                             const row = document.querySelector(`tr[data-class-id="${c.id}"] .student-count`);
                             if (row) row.textContent = count || 0;
-                        }).catch(() => {});
+                        }).catch(()=>{});
                 });
-            } catch (e) { console.error('Error loading classes:', e); }
+            } catch(e){}
         }
 
         window.deleteClass = function(id) {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             if (!confirm('Delete class?')) return;
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Not connected', true); return; }
-            supabaseClient.from('classes').delete().eq('id', id).then(() => {
-                showToast('✅ Deleted'); loadClasses();
-            }).catch(err => showToast('❌ ' + err.message, true));
+            supabaseClient.from('classes').delete().eq('id', id).then(() => { showToast('✅ Deleted'); loadClasses(); }).catch(()=>{});
         };
 
         async function loadAssignments() {
             if (!supabaseClient || !isConnected) return;
             try {
-                const { data, error } = await supabaseClient
-                    .from('teacher_subject_assignments')
-                    .select('*, teachers(name), classes(display_name)')
-                    .order('class_id');
-                if (error) throw error;
+                const { data } = await supabaseClient.from('teacher_subject_assignments').select('*, teachers(name), classes(display_name)').order('class_id');
                 if (!data || data.length === 0) {
                     assignmentsTableBody2.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">No assignments found.</td></tr>`;
                     return;
                 }
-                let html = '';
-                data.forEach((a, i) => {
+                assignmentsTableBody2.innerHTML = data.map((a, i) => {
                     const classDisplay = a.classes ? (a.classes.display_name || a.class_id) : getClassDisplay(a.class_id);
                     const teacherName = a.teachers ? a.teachers.name : 'Unknown';
-                    html += `<tr class="assignment-row">
-                        <td>${i+1}</td>
-                        <td><strong>${classDisplay}</strong></td>
-                        <td><span class="badge badge-purple">${a.subject}</span></td>
-                        <td>${teacherName}</td>
-                        <td><button class="btn btn-sm btn-danger" onclick="window.removeAssignment('${a.class_id}', '${a.subject}')"><i class="fas fa-times"></i> Remove</button></td>
-                    </tr>`;
-                });
-                assignmentsTableBody2.innerHTML = html;
-            } catch (err) { console.error('Error loading assignments:', err); }
+                    return `<tr class="assignment-row"><td>${i+1}</td><td><strong>${classDisplay}</strong></td><td><span class="badge badge-purple">${a.subject}</span></td><td>${teacherName}</td><td><button type="button" class="btn btn-sm btn-danger" onclick="window.removeAssignment('${a.class_id}', '${a.subject}')"><i class="fas fa-times"></i> Remove</button></td></tr>`;
+                }).join('');
+            } catch(e){}
         }
 
         window.removeAssignment = async function(classId, subject) {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
-            if (!confirm('Remove this assignment?')) return;
-            try {
-                let q = supabaseClient.from('teacher_subject_assignments').delete().eq('class_id', classId);
-                if (subject) q = q.eq('subject', subject);
-                await q;
-                showToast('✅ Assignment removed'); loadAssignments();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); }
+            if (!confirm('Remove assignment?')) return;
+            let q = supabaseClient.from('teacher_subject_assignments').delete().eq('class_id', classId);
+            if (subject) q = q.eq('subject', subject);
+            await q;
+            showToast('✅ Removed'); loadAssignments();
         };
 
         assignTeacherBtn2.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
+            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             const teacherId = assignTeacherSelect2.value;
             const classId = assignClassSelect2.value;
             const subject = assignSubjectSelect2.value;
             if (!teacherId || !classId || !subject) { showToast('⚠️ Select teacher, class & subject', true); return; }
             const classIdNum = parseInt(classId, 10);
             const classIdValue = isNaN(classIdNum) ? classId : classIdNum;
-            try {
-                const { data: existing } = await supabaseClient
-                    .from('teacher_subject_assignments').select('*')
-                    .eq('class_id', classIdValue).eq('subject', subject).maybeSingle();
-                if (existing) {
-                    await supabaseClient.from('teacher_subject_assignments').update({ teacher_id: teacherId })
-                        .eq('class_id', classIdValue).eq('subject', subject);
-                } else {
-                    await supabaseClient.from('teacher_subject_assignments').insert({ teacher_id: teacherId, class_id: classIdValue, subject });
-                }
-                showToast('✅ Teacher assigned');
-                loadAssignments();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); }
+            const { data: existing } = await supabaseClient.from('teacher_subject_assignments').select('*').eq('class_id', classIdValue).eq('subject', subject).maybeSingle();
+            if (existing) {
+                await supabaseClient.from('teacher_subject_assignments').update({ teacher_id: teacherId }).eq('class_id', classIdValue).eq('subject', subject);
+            } else {
+                await supabaseClient.from('teacher_subject_assignments').insert({ teacher_id: teacherId, class_id: classIdValue, subject });
+            }
+            showToast('✅ Assigned'); loadAssignments();
         });
 
         async function loadStudents() {
             if (!supabaseClient || !isConnected) return;
             try {
-                const { data, error } = await supabaseClient.from('students').select('*').order('name');
-                if (error) throw error;
+                const { data } = await supabaseClient.from('students').select('*').order('name');
                 if (!data || data.length === 0) {
                     studentsTableBody2.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No students found.</td></tr>`;
                     return;
                 }
-                let html = '';
-                data.forEach((s, i) => {
-                    const classDisplay = getClassDisplay(s.class);
-                    html += `<tr>
-                        <td>${i+1}</td>
-                        <td><strong>${s.student_number}</strong></td>
-                        <td>${s.name}</td>
-                        <td>${classDisplay}</td>
-                        <td>${s.guardian_phone ? formatPhoneDisplay(s.guardian_phone) : '—'}</td>
-                        <td><button class="btn btn-sm btn-danger" onclick="window.deleteStudent('${s.id}')"><i class="fas fa-times"></i> Remove</button></td>
-                    </tr>`;
-                });
-                studentsTableBody2.innerHTML = html;
-            } catch (err) { console.error('Error loading students:', err); }
+                studentsTableBody2.innerHTML = data.map((s, i) => `<tr><td>${i+1}</td><td><strong>${s.student_number}</strong></td><td>${s.name}</td><td>${getClassDisplay(s.class)}</td><td>${s.guardian_phone ? formatPhoneDisplay(s.guardian_phone) : '—'}</td><td><button type="button" class="btn btn-sm btn-danger" onclick="window.deleteStudent('${s.id}')"><i class="fas fa-times"></i> Remove</button></td></tr>`).join('');
+            } catch(e){}
         }
 
         window.deleteStudent = async function(id) {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
-            if (!confirm('Delete this student?')) return;
-            try {
-                await supabaseClient.from('students').delete().eq('id', id);
-                showToast('✅ Student deleted');
-                loadStudents(); loadAdminStats(); loadClasses();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); }
+            if (!confirm('Delete student?')) return;
+            await supabaseClient.from('students').delete().eq('id', id);
+            showToast('✅ Deleted'); loadStudents(); loadAdminStats(); loadClasses();
         };
 
         addStudentBtn2.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
+            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             const number = adminStudentNumber2.value.trim();
             const name = adminStudentName2.value.trim();
             const className = adminStudentClass2.value;
             const phone = adminStudentPhone2 ? adminStudentPhone2.value.trim() : '';
             if (!number || !name || !className) { showToast('⚠️ Fill all fields', true); return; }
-            try {
-                const { error } = await supabaseClient.from('students')
-                    .insert({ student_number: number, name, class: String(className), guardian_phone: phone || null });
-                if (error) throw error;
-                showToast('✅ Student added');
-                adminStudentNumber2.value = '';
-                adminStudentName2.value = '';
-                adminStudentClass2.value = '';
-                if (adminStudentPhone2) adminStudentPhone2.value = '';
-                loadStudents(); loadAdminStats(); loadClasses();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); }
+            const { error } = await supabaseClient.from('students').insert({ student_number: number, name, class: String(className), guardian_phone: phone || null });
+            if (error) { showToast('❌ ' + error.message, true); return; }
+            showToast('✅ Student added');
+            adminStudentNumber2.value = ''; adminStudentName2.value = ''; adminStudentClass2.value = '';
+            if (adminStudentPhone2) adminStudentPhone2.value = '';
+            loadStudents(); loadAdminStats(); loadClasses();
         });
 
         addTeacherBtn.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
+            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             const name = adminTeacherName.value.trim();
             const username = adminTeacherUsername.value.trim();
             const password = adminTeacherPassword.value.trim();
             if (!name || !username || !password) { showToast('⚠️ Fill all fields', true); return; }
-            try {
-                const password_hash = await hashPassword(password);
-                let { error } = await supabaseClient.from('teachers').insert({ name, username, password_hash });
-                if (error && /column .*password_hash.* does not exist/i.test(error.message)) {
-                    ({ error } = await supabaseClient.from('teachers').insert({ name, username, password }));
-                }
-                if (error) throw error;
-                showToast('✅ Teacher added');
-                adminTeacherName.value = '';
-                adminTeacherUsername.value = '';
-                adminTeacherPassword.value = '';
-                loadAdminStats(); populateAdminDropdowns();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); }
+            const password_hash = await hashPassword(password);
+            let { error } = await supabaseClient.from('teachers').insert({ name, username, password_hash });
+            if (error && /column .*password_hash.* does not exist/i.test(error.message)) {
+                ({ error } = await supabaseClient.from('teachers').insert({ name, username, password }));
+            }
+            if (error) { showToast('❌ ' + error.message, true); return; }
+            showToast('✅ Teacher added');
+            adminTeacherName.value = ''; adminTeacherUsername.value = ''; adminTeacherPassword.value = '';
+            loadAdminStats(); populateAdminDropdowns();
         });
 
         addClassBtn.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
+            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             const grade = newClassGrade.value;
             const stream = newClassStream.value;
             if (!grade || !stream) { showToast('⚠️ Select grade & stream', true); return; }
-            try {
-                const displayName = grade + ' ' + stream;
-                const { error } = await supabaseClient.from('classes')
-                    .insert({ grade, stream, display_name: displayName });
-                if (error) throw error;
-                showToast('✅ Class added');
-                newClassGrade.value = ''; newClassStream.value = '';
-                await loadClasses();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); }
+            const { error } = await supabaseClient.from('classes').insert({ grade, stream, display_name: grade + ' ' + stream });
+            if (error) { showToast('❌ ' + error.message, true); return; }
+            showToast('✅ Class added'); newClassGrade.value = ''; newClassStream.value = ''; loadClasses();
         });
 
         loadStudentsBtn.addEventListener('click', async function() {
@@ -1381,149 +1042,67 @@
             const year = teacherYear.value;
             const testType = teacherTestType.value;
             if (!classIdValue || !subject || !term || !year || !testType) { showToast('⚠️ Select all fields', true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ DB not connected', true); return; }
-
-            let classKey = String(classIdValue);
-            let legacyDisplay = null, legacyId = null;
-            if (classKey.includes('_')) {
-                const match = CLASS_DEFINITIONS.find(c => c.id === classKey);
-                if (match) {
-                    legacyDisplay = match.display;
-                    const dbMatch = CLASS_LIST.find(c => c.display === match.display);
-                    legacyId = dbMatch ? dbMatch.id : null;
-                }
-            } else {
-                legacyDisplay = CLASS_CACHE[classKey] || null;
-                legacyId = classKey;
+            const candidates = new Set([String(classIdValue)]);
+            const display = CLASS_CACHE[String(classIdValue)];
+            if (display) candidates.add(display);
+            const { data: students, error } = await supabaseClient.from('students').select('id, name, student_number, class').in('class', [...candidates]).order('name');
+            if (error) { showToast('❌ ' + error.message, true); return; }
+            if (!students || !students.length) {
+                resultsTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No students in this class.</td></tr>`;
+                resultsEntry.style.display = 'block'; return;
             }
-            const candidates = new Set();
-            candidates.add(String(classIdValue));
-            if (legacyDisplay) candidates.add(String(legacyDisplay));
-            if (legacyId != null) candidates.add(String(legacyId));
-            const candidateList = [...candidates].filter(Boolean);
-
-            try {
-                showToast('🔄 Loading students...');
-                const { data: students, error } = await supabaseClient
-                    .from('students').select('id, name, student_number, class')
-                    .in('class', candidateList).order('name');
-                if (error) throw error;
-                if (!students || students.length === 0) {
-                    resultsTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No students in this class.</td></tr>`;
-                    resultsEntry.style.display = 'block';
-                    return;
-                }
-                const studentIds = students.map(s => s.id);
-                const { data: results } = await supabaseClient
-                    .from('results').select('student_id, score, comment')
-                    .in('student_id', studentIds)
-                    .eq('subject', subject).eq('term', term).eq('year', year).eq('test_type', testType);
-                const resultsMap = {};
-                (results || []).forEach(r => { resultsMap[r.student_id] = r; });
-                displayResultsEntryWithScores(students, subject, term, year, testType, resultsMap);
-                resultsEntry.style.display = 'block';
-                showToast(`✅ ${students.length} students loaded`);
-            } catch (err) { showToast('❌ Error: ' + err.message, true); }
-        });
-
-        function displayResultsEntryWithScores(students, subject, term, year, testType, resultsMap) {
-            let html = '';
-            students.forEach((s, i) => {
-                const existing = resultsMap ? resultsMap[s.id] : null;
-                const score = existing ? existing.score : '';
-                const comment = existing ? existing.comment || '' : '';
-                const grade = score ? getGrade(parseInt(score)) : '-';
-                const gradeClass = score ? getGradeClass(parseInt(score)) : '';
-                html += `<tr data-student-id="${s.id}">
-                    <td>${i+1}</td>
-                    <td><strong>${s.name}</strong></td>
-                    <td>${s.student_number}</td>
-                    <td><input type="number" min="0" max="100" class="score-input" value="${score}"></td>
-                    <td class="grade-display ${gradeClass}" style="text-align:center;">${grade}</td>
-                    <td><input type="text" class="comment-input" value="${comment}" placeholder="Comment..." style="width:100%;padding:6px 8px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;"></td>
-                </tr>`;
-            });
-            resultsTableBody.innerHTML = html;
-
+            const ids = students.map(s => s.id);
+            const { data: results } = await supabaseClient.from('results').select('student_id, score, comment').in('student_id', ids).eq('subject', subject).eq('term', term).eq('year', year).eq('test_type', testType);
+            const resultsMap = {};
+            (results || []).forEach(r => resultsMap[r.student_id] = r);
+            resultsTableBody.innerHTML = students.map((s, i) => {
+                const ex = resultsMap[s.id];
+                const score = ex ? ex.score : '';
+                const comment = ex ? (ex.comment || '') : '';
+                const grade = score !== '' && score != null ? getGrade(parseInt(score)) : '-';
+                const gradeClass = score !== '' && score != null ? getGradeClass(parseInt(score)) : '';
+                return `<tr data-student-id="${s.id}"><td>${i+1}</td><td><strong>${s.name}</strong></td><td>${s.student_number}</td><td><input type="number" min="0" max="100" class="score-input" value="${score}"></td><td class="grade-display ${gradeClass}" style="text-align:center;">${grade}</td><td><input type="text" class="comment-input" value="${comment}" placeholder="Comment..."></td></tr>`;
+            }).join('');
+            resultsEntry.style.display = 'block';
             document.querySelectorAll('.score-input').forEach(inp => {
                 inp.addEventListener('input', function() {
-                    const row = this.closest('tr');
-                    const gradeCell = row.querySelector('.grade-display');
+                    const gradeCell = this.closest('tr').querySelector('.grade-display');
                     const val = parseInt(this.value);
-                    if (!isNaN(val) && val >= 0 && val <= 100) {
-                        gradeCell.textContent = getGrade(val);
-                        gradeCell.className = 'grade-display ' + getGradeClass(val);
-                    } else {
-                        gradeCell.textContent = '-';
-                        gradeCell.className = 'grade-display';
-                    }
+                    if (!isNaN(val) && val >= 0 && val <= 100) { gradeCell.textContent = getGrade(val); gradeCell.className = 'grade-display ' + getGradeClass(val); }
+                    else { gradeCell.textContent = '-'; gradeCell.className = 'grade-display'; }
                 });
             });
-        }
+            showToast(`✅ ${students.length} students loaded`);
+        });
 
         saveResultsBtn.addEventListener('click', async function() {
             if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
-            const subject = teacherSubject.value;
-            const term = teacherTerm.value;
-            const year = teacherYear.value;
-            const testType = teacherTestType.value;
-            if (!subject || !term || !year || !testType) { showToast('⚠️ Missing context', true); return; }
-
+            const subject = teacherSubject.value, term = teacherTerm.value, year = teacherYear.value, testType = teacherTestType.value;
             const rows = document.querySelectorAll('#resultsTableBody tr[data-student-id]');
-            const updates = [];
-            rows.forEach(row => {
-                const studentId = row.dataset.studentId;
-                const score = row.querySelector('.score-input')?.value?.trim();
-                const comment = row.querySelector('.comment-input')?.value?.trim() || '';
-                if (!score) return;
-                updates.push({ student_id: studentId, subject, term, year, test_type: testType, score: parseInt(score, 10), comment });
-            });
-            if (!updates.length) { showToast('⚠️ No scores entered', true); return; }
-
-            saveResultsBtn.disabled = true;
-            saveResultsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
             let saved = 0, failed = 0;
-
-            for (const u of updates) {
-                try {
-                    const { data: existing } = await supabaseClient
-                        .from('results').select('id')
-                        .eq('student_id', u.student_id).eq('subject', u.subject)
-                        .eq('term', u.term).eq('year', u.year).eq('test_type', u.test_type).maybeSingle();
-                    if (existing) {
-                        const { error } = await supabaseClient.from('results').update({ score: u.score, comment: u.comment }).eq('id', existing.id);
-                        if (error) throw error;
-                    } else {
-                        const { error } = await supabaseClient.from('results').insert(u);
-                        if (error) throw error;
-                    }
-                    saved++;
-                } catch (e) { failed++; console.error('Save err:', e); }
+            for (const row of rows) {
+                const studentId = row.dataset.studentId;
+                const scoreVal = row.querySelector('.score-input').value.trim();
+                const comment = row.querySelector('.comment-input').value.trim();
+                if (!scoreVal) continue;
+                const score = parseInt(scoreVal, 10);
+                const { data: existing } = await supabaseClient.from('results').select('id').eq('student_id', studentId).eq('subject', subject).eq('term', term).eq('year', year).eq('test_type', testType).maybeSingle();
+                if (existing) {
+                    const { error } = await supabaseClient.from('results').update({ score, comment }).eq('id', existing.id);
+                    if (error) failed++; else saved++;
+                } else {
+                    const { error } = await supabaseClient.from('results').insert({ student_id: studentId, subject, term, year, test_type: testType, score, comment });
+                    if (error) failed++; else saved++;
+                }
             }
-            saveResultsBtn.disabled = false;
-            saveResultsBtn.innerHTML = '<i class="fas fa-save"></i> Save All';
             showToast(`✅ Saved ${saved}${failed ? ` · Failed ${failed}` : ''}`);
         });
 
-        function getGrade(score) {
-            if (score >= 80) return 'A';
-            if (score >= 70) return 'B';
-            if (score >= 60) return 'C';
-            if (score >= 50) return 'D';
-            return 'E';
-        }
-        function getGradeClass(score) {
-            if (score >= 80) return 'badge-success';
-            if (score >= 70) return 'badge-info';
-            if (score >= 60) return 'badge-warning';
-            if (score >= 50) return 'badge-purple';
-            return 'badge-danger';
-        }
-        function escapeHtml(str) {
-            return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-        }
+        function getGrade(score) { if (score >= 80) return 'A'; if (score >= 70) return 'B'; if (score >= 60) return 'C'; if (score >= 50) return 'D'; return 'E'; }
+        function getGradeClass(score) { if (score >= 80) return 'badge-success'; if (score >= 70) return 'badge-info'; if (score >= 60) return 'badge-warning'; if (score >= 50) return 'badge-purple'; return 'badge-danger'; }
+        function escapeHtml(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-        /* ===================== YOOLA SMS MODULE ===================== */
+        // ===== YOOLA SMS MODULE =====
         function formatPhoneDisplay(raw) {
             if (!raw) return '—';
             const d = String(raw).replace(/\D/g, '');
@@ -1564,16 +1143,11 @@
         async function sendResultsSMS() {
             if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
             if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
-            const subject = teacherSubject.value;
-            const term = teacherTerm.value;
-            const year = teacherYear.value;
-            const testType = teacherTestType.value;
+            const subject = teacherSubject.value, term = teacherTerm.value, year = teacherYear.value, testType = teacherTestType.value;
             if (!subject || !term || !year || !testType) { showToast('⚠️ Load a class first', true); return; }
 
             const scores = collectEnteredScores();
             if (!scores.length) { showToast('⚠️ No scores entered yet', true); return; }
-
             await loadPhonesForStudents(scores.map(s => s.student_id));
 
             const items = [];
@@ -1582,46 +1156,33 @@
                 const phone = phoneCache[s.student_id];
                 if (!phone) { missing.push(s.student_name); return; }
                 items.push({
-                    student_id: s.student_id,
-                    student_number: s.student_number,
-                    student_name: s.student_name,
-                    phone,
-                    message: buildSmsMessage({ name: s.student_name, subject, score: s.score, grade: s.grade, term, year, testType }),
+                    student_id: s.student_id, student_number: s.student_number, student_name: s.student_name,
+                    phone, message: buildSmsMessage({ name: s.student_name, subject, score: s.score, grade: s.grade, term, year, testType }),
                     subject, term, year, test_type: testType
                 });
             });
-
-            if (!items.length) { showToast('⚠️ No students have guardian phones. Add them in Admin → Learners Work.', true); return; }
+            if (!items.length) { showToast('⚠️ No students have guardian phones.', true); return; }
 
             const msg = missing.length
-                ? `${missing.length} student(s) have no phone:\n${missing.slice(0, 10).join(', ')}${missing.length > 10 ? ' …' : ''}\n\nSend to ${items.length} parent(s)?`
-                : `Send result SMS to ${items.length} parent(s)?\n\nSubject: ${subject}\nTerm ${term}, ${year} (${testType})`;
+                ? `${missing.length} student(s) have no phone:\n${missing.slice(0,10).join(', ')}${missing.length>10?' …':''}\n\nSend to ${items.length} parent(s)?`
+                : `Send result SMS to ${items.length} parent(s)?\nSubject: ${subject} · Term ${term}, ${year} (${testType})`;
             if (!confirm(msg)) return;
 
             const btn = sendResultsSmsBtn;
             const original = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sending ${items.length} SMS...`;
-
             try {
                 const res = await fetch(`${SUPABASE_URL}/functions/v1/send-results-sms`, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'apikey': SUPABASE_ANON_KEY,
-                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-                    },
+                    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
                     body: JSON.stringify({ items })
                 });
-                if (!res.ok) {
-                    const text = await res.text();
-                    throw new Error(`SMS service ${res.status}: ${text}`);
-                }
+                if (!res.ok) throw new Error(`SMS service ${res.status}: ${await res.text()}`);
                 const result = await res.json();
                 showToast(`✅ Sent: ${result.sent} · Failed: ${result.failed} · Skipped: ${result.skipped}`);
                 loadSmsLog();
             } catch (err) {
-                console.error('SMS error:', err);
                 showToast('❌ ' + err.message, true);
             } finally {
                 btn.disabled = false;
@@ -1633,53 +1194,40 @@
             const body = document.getElementById('smsLogTableBody');
             if (!body || !supabaseClient || !isConnected) return;
             const { data, error } = await supabaseClient.from('sms_logs').select('*').order('created_at', { ascending: false }).limit(100);
-            if (error) { console.warn('SMS log error:', error); return; }
-            if (!data || data.length === 0) {
+            if (error || !data || data.length === 0) {
                 body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No SMS sent yet.</td></tr>`;
                 return;
             }
-            body.innerHTML = data.map((r, i) => `
-                <tr>
-                    <td>${i+1}</td>
-                    <td>${escapeHtml(r.student_name || '')}</td>
-                    <td>${escapeHtml(formatPhoneDisplay(r.phone))}</td>
-                    <td>${escapeHtml(r.subject || '')}</td>
-                    <td><span class="badge ${r.status === 'sent' ? 'badge-success' : 'badge-danger'}">${r.status}</span></td>
-                    <td>${new Date(r.created_at).toLocaleString()}</td>
-                </tr>`).join('');
+            body.innerHTML = data.map((r, i) => `<tr><td>${i+1}</td><td>${escapeHtml(r.student_name || '')}</td><td>${escapeHtml(formatPhoneDisplay(r.phone))}</td><td>${escapeHtml(r.subject || '')}</td><td><span class="badge ${r.status === 'sent' ? 'badge-success' : 'badge-danger'}">${r.status}</span></td><td>${new Date(r.created_at).toLocaleString()}</td></tr>`).join('');
         }
 
         if (sendResultsSmsBtn) sendResultsSmsBtn.addEventListener('click', sendResultsSMS);
 
-        // Existing view results button handler (student portal)
+        // Student results view
         viewResultsBtn.addEventListener('click', async function() {
-            const num = studentNumber.value.trim();
-            const term = studentTerm.value;
-            const year = studentYear.value;
+            const num = studentNumber.value.trim(), term = studentTerm.value, year = studentYear.value;
             if (!num || !term || !year) { showToast('⚠️ Enter number, term & year', true); return; }
+            if (!supabaseClient || !isConnected) { showToast('⚠️ DB not connected', true); return; }
             studentResults.style.display = 'block';
             studentInfo.innerHTML = `<div style="padding:12px;color:var(--ink-faint);">Loading...</div>`;
             resultsContent.innerHTML = '';
-            try {
-                const { data: student } = await supabaseClient.from('students').select('*').eq('student_number', num).maybeSingle();
-                if (!student) { showToast('⚠️ Student not found', true); return; }
-                studentInfo.innerHTML = `<div class="student-info-box"><div class="info-item"><span class="label">Name</span><span class="value">${escapeHtml(student.name)}</span></div><div class="info-item"><span class="label">Number</span><span class="value">${escapeHtml(student.student_number)}</span></div><div class="info-item"><span class="label">Class</span><span class="value class-badge">${escapeHtml(getClassDisplay(student.class))}</span></div><div class="info-item"><span class="label">Term</span><span class="value">${escapeHtml(term)} · ${escapeHtml(year)}</span></div></div>`;
-                const { data: results } = await supabaseClient.from('results').select('*').eq('student_id', student.id).eq('term', term).eq('year', year);
-                if (!results || results.length === 0) { resultsContent.innerHTML = `<p style="color:var(--ink-faint);padding:12px;">No results found.</p>`; return; }
-                const bySubj = {};
-                results.forEach(r => { if (!bySubj[r.subject]) bySubj[r.subject] = {}; bySubj[r.subject][r.test_type] = r; });
-                let html = `<div class="table-wrapper"><table><thead><tr><th>Subject</th><th>Test 1</th><th>Mid Term</th><th>End Term</th><th>Average</th><th>Grade</th></tr></thead><tbody>`;
-                Object.keys(bySubj).sort().forEach(subj => {
-                    const e = bySubj[subj];
-                    const t1 = e.test_1?.score ?? '-', mt = e.mid_test?.score ?? '-', et = e.end_term_test?.score ?? '-';
-                    const vals = [e.test_1?.score, e.mid_test?.score, e.end_term_test?.score].filter(v => v != null);
-                    const avg = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : '-';
-                    const grade = avg !== '-' ? getGrade(avg) : '-';
-                    html += `<tr><td><strong>${escapeHtml(subj)}</strong></td><td>${t1}</td><td>${mt}</td><td>${et}</td><td><strong>${avg}${avg !== '-' ? '%' : ''}</strong></td><td><span class="grade-display ${avg !== '-' ? getGradeClass(avg) : ''}">${grade}</span></td></tr>`;
-                });
-                html += `</tbody></table></div>`;
-                resultsContent.innerHTML = html;
-            } catch (e) { showToast('❌ ' + e.message, true); }
+            const { data: student } = await supabaseClient.from('students').select('*').eq('student_number', num).maybeSingle();
+            if (!student) { showToast('⚠️ Student not found', true); return; }
+            studentInfo.innerHTML = `<div class="student-info-box"><div class="info-item"><span class="label">Name</span><span class="value">${escapeHtml(student.name)}</span></div><div class="info-item"><span class="label">Number</span><span class="value">${escapeHtml(student.student_number)}</span></div><div class="info-item"><span class="label">Class</span><span class="value class-badge">${escapeHtml(getClassDisplay(student.class))}</span></div><div class="info-item"><span class="label">Term</span><span class="value">${escapeHtml(term)} · ${escapeHtml(year)}</span></div></div>`;
+            const { data: results } = await supabaseClient.from('results').select('*').eq('student_id', student.id).eq('term', term).eq('year', year);
+            if (!results || !results.length) { resultsContent.innerHTML = `<p style="color:var(--ink-faint);padding:12px;">No results found.</p>`; return; }
+            const bySubj = {};
+            results.forEach(r => { if (!bySubj[r.subject]) bySubj[r.subject] = {}; bySubj[r.subject][r.test_type] = r; });
+            let html = `<div class="table-wrapper"><table><thead><tr><th>Subject</th><th>Test 1</th><th>Mid Term</th><th>End Term</th><th>Average</th><th>Grade</th></tr></thead><tbody>`;
+            Object.keys(bySubj).sort().forEach(subj => {
+                const e = bySubj[subj];
+                const t1 = e.test_1?.score ?? '-', mt = e.mid_test?.score ?? '-', et = e.end_term_test?.score ?? '-';
+                const vals = [e.test_1?.score, e.mid_test?.score, e.end_term_test?.score].filter(v => v != null);
+                const avg = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : '-';
+                html += `<tr><td><strong>${escapeHtml(subj)}</strong></td><td>${t1}</td><td>${mt}</td><td>${et}</td><td><strong>${avg}${avg !== '-' ? '%' : ''}</strong></td><td><span class="grade-display ${avg !== '-' ? getGradeClass(avg) : ''}">${avg !== '-' ? getGrade(avg) : '-'}</span></td></tr>`;
+            });
+            html += `</tbody></table></div>`;
+            resultsContent.innerHTML = html;
         });
 
         initSupabase();
