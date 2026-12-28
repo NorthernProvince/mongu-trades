@@ -1,11 +1,11 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title> Mongu Trades Secondary School </title>
     <meta name="theme-color" content="#1a237e">
-    <meta name="description" content=" Mongu Trades Secondary School  - CJ-DiditalProducts, Zambia.">
+    <meta name="description" content=" Mongu Trades Secondary School  - CJ-DigitalProducts, Zambia.">
 
     <script>
         try { window.va = window.va || function() { (window.vaq = window.vaq || []).push(arguments); }; } catch (e) {}
@@ -53,7 +53,7 @@
         .section { display: none; }
         .section.active { display: block; }
         .card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow-md); border-top: 4px solid var(--gold); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--gold-tint); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--gold-tint); gap: 10px; flex-wrap: wrap; }
         .card-header h2 { font-family: var(--font-display); font-weight: 560; font-size: 18px; color: var(--marian-blue); }
         .card-header h2 i { color: var(--gold); margin-right: 8px; }
         .card-header .subtitle { font-size: 13px; color: var(--ink-faint); }
@@ -357,7 +357,13 @@
                 </div>
                 <div id="resultsEntry" style="display:none;">
                     <div class="card">
-                        <div class="card-header"><h2><i class="fas fa-edit"></i> Enter Results</h2><button class="btn btn-sm btn-success" id="saveResultsBtn"><i class="fas fa-save"></i> Save All</button></div>
+                        <div class="card-header">
+                            <h2><i class="fas fa-edit"></i> Enter Results</h2>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button class="btn btn-sm btn-success" id="saveResultsBtn"><i class="fas fa-save"></i> Save All</button>
+                                <button class="btn btn-sm btn-primary" id="sendResultsSmsBtn"><i class="fas fa-sms"></i> Send Results SMS</button>
+                            </div>
+                        </div>
                         <div class="table-wrapper">
                             <table><thead><tr><th>#</th><th>Name</th><th>Number</th><th>Score (%)</th><th>Grade</th><th>Comment</th></tr></thead>
                             <tbody id="resultsTableBody"><tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No students loaded.</td></tr></tbody></table>
@@ -416,16 +422,19 @@
 
                     <div id="learnersTab2" class="admin-tab-content">
                         <div class="card-header"><h2><i class="fas fa-users"></i> Learners Work</h2><span class="subtitle">Manage students</span></div>
-                        <div class="grid-3">
+                        <div class="grid-2">
                             <div class="field"><label><i class="fas fa-user-plus"></i> Student Number</label><input type="text" id="adminStudentNumber2" placeholder="e.g. 2024-001"></div>
                             <div class="field"><label><i class="fas fa-user"></i> Full Name</label><input type="text" id="adminStudentName2" placeholder="e.g. Mary Mwansa"></div>
-                            <div class="field"><label><i class="fas fa-users"></i> Class</label><select id="adminStudentClass2"><option value="">Select Class</option></select></div>
                         </div>
-                        <button class="btn btn-success btn-block" id="addStudentBtn2"><i class="fas fa-plus"></i> Add Student</button>
+                        <div class="grid-2" style="margin-top:12px;">
+                            <div class="field"><label><i class="fas fa-users"></i> Class</label><select id="adminStudentClass2"><option value="">Select Class</option></select></div>
+                            <div class="field"><label><i class="fas fa-phone"></i> Guardian Phone</label><input type="text" id="adminStudentPhone2" placeholder="e.g. 0971234567"></div>
+                        </div>
+                        <button class="btn btn-success btn-block" id="addStudentBtn2" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Student</button>
                         <div style="margin-top:12px;">
                             <div class="table-wrapper">
-                                <table><thead><tr><th>#</th><th>Student Number</th><th>Name</th><th>Class</th><th>Action</th></tr></thead>
-                                <tbody id="studentsTableBody2"><tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">Loading students...</td></tr></tbody></table>
+                                <table><thead><tr><th>#</th><th>Student Number</th><th>Name</th><th>Class</th><th>Phone</th><th>Action</th></tr></thead>
+                                <tbody id="studentsTableBody2"><tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">Loading students...</td></tr></tbody></table>
                             </div>
                         </div>
                     </div>
@@ -480,7 +489,24 @@
                         <div class="field"><label>Name</label><input type="text" id="adminTeacherName" placeholder="e.g. John Banda"></div>
                         <div class="field"><label>Username</label><input type="text" id="adminTeacherUsername" placeholder="******"></div>
                         <div class="field"><label>Password</label><input type="password" id="adminTeacherPassword" placeholder="Enter password"></div>
-                        <button class="btn btn-success btn-block" id="addTeacherBtn"><i class="fas fa-plus"></i> Add Teacher</button>
+                        <button class="btn btn-success btn-block" id="addTeacherBtn" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Teacher</button>
+                    </div>
+                </div>
+
+                <div class="card" style="border-top-color: var(--marian-blue);">
+                    <div class="card-header">
+                        <h2><i class="fas fa-sms"></i> SMS Log</h2>
+                        <span class="subtitle">Last 100 messages sent</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>#</th><th>Student</th><th>Phone</th><th>Subject</th><th>Status</th><th>Sent At</th></tr>
+                            </thead>
+                            <tbody id="smsLogTableBody">
+                                <tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No SMS sent yet.</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -510,16 +536,8 @@
     (function() {
         "use strict";
 
-        /* ===== LOGO FALLBACK HANDLER ===== */
         window.handleLogoError = function(img) {
-            var fallbacks = [
-                'coat-arms.png',
-                'coat_arms.png',
-                '/coat-arms.png',
-                'images/coat-arms.png',
-                'assets/coat-arms.png',
-                'public/coat-arms.png'
-            ];
+            var fallbacks = ['coat-arms.png','coat_arms.png','/coat-arms.png','images/coat-arms.png','assets/coat-arms.png','public/coat-arms.png'];
             var idx = parseInt(img.dataset.fbIndex || '0', 10);
             var current = img.getAttribute('src') || '';
             while (idx < fallbacks.length && fallbacks[idx] === current) idx++;
@@ -529,7 +547,6 @@
             } else {
                 img.style.display = 'none';
                 if (img.parentElement) img.parentElement.style.display = 'none';
-                console.warn('Logo not found. Tried:', fallbacks);
             }
         };
 
@@ -547,11 +564,11 @@
         ];
 
         const SUBJECTS = [
-            'English', 'Mathematics', 'Biology', 'Chemistry', 'Physics', 'History', 'Geography', 
-            'Civic Education', 'Zambian Languages', 'Religious Education', 'Commerce', 
+            'English', 'Mathematics', 'Biology', 'Chemistry', 'Physics', 'History', 'Geography',
+            'Civic Education', 'Zambian Languages', 'Religious Education', 'Commerce',
             'Principles of Accounts', 'Agricultural Science', 'ICT',
-            'Home Economics', 'Food and Nutrition', 'Computer Studies', 'Fashion and Fabrics', 
-            'French', 'Home Management', 'Literature in English', 'Literature in Icibemba', 
+            'Home Economics', 'Food and Nutrition', 'Computer Studies', 'Fashion and Fabrics',
+            'French', 'Home Management', 'Literature in English', 'Literature in Icibemba',
             'Music Arts', 'Travel and Tourism'
         ];
 
@@ -564,17 +581,14 @@
         let currentAnalysisData = null;
         let CLASS_CACHE = {};
         let CLASS_LIST = [];
+        let phoneCache = {};
 
         const SESSION_KEY = 'iss_session';
         const TAB_KEY = 'iss_tab';
         const SESSION_TTL = 8 * 60 * 60 * 1000;
 
-        function saveSession() {
-            try { localStorage.setItem(SESSION_KEY, JSON.stringify({ user: currentUser, t: Date.now() })); } catch (e) {}
-        }
-        function clearSession() {
-            try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-        }
+        function saveSession() { try { localStorage.setItem(SESSION_KEY, JSON.stringify({ user: currentUser, t: Date.now() })); } catch (e) {} }
+        function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
         function loadSession() {
             try {
                 const x = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
@@ -613,6 +627,7 @@
         const resultsEntry = document.getElementById('resultsEntry');
         const resultsTableBody = document.getElementById('resultsTableBody');
         const saveResultsBtn = document.getElementById('saveResultsBtn');
+        const sendResultsSmsBtn = document.getElementById('sendResultsSmsBtn');
         const teacherLocked = document.getElementById('teacherLocked');
         const teacherContent = document.getElementById('teacherContent');
         const teacherNameDisplay = document.getElementById('teacherNameDisplay');
@@ -638,9 +653,9 @@
         const adminStudentClass2 = document.getElementById('adminStudentClass2');
         const addStudentBtn2 = document.getElementById('addStudentBtn2');
         const studentsTableBody2 = document.getElementById('studentsTableBody2');
-
         const adminStudentNumber2 = document.getElementById('adminStudentNumber2');
         const adminStudentName2 = document.getElementById('adminStudentName2');
+        const adminStudentPhone2 = document.getElementById('adminStudentPhone2');
         const adminTeacherName = document.getElementById('adminTeacherName');
         const adminTeacherUsername = document.getElementById('adminTeacherUsername');
         const adminTeacherPassword = document.getElementById('adminTeacherPassword');
@@ -805,7 +820,6 @@
         async function teacherLogin() {
             const username = document.getElementById('teacherLoginUsername').value.trim();
             const password = document.getElementById('teacherLoginPassword').value.trim();
-
             if (!username) { showToast('⚠️ Please enter your username', true); return; }
             if (!password) { showToast('⚠️ Please enter your password', true); return; }
             if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
@@ -817,28 +831,19 @@
             try {
                 const { data: teacher, error } = await supabaseClient.from('teachers').select('*').eq('username', username).maybeSingle();
                 if (error) throw error;
-
-                if (!teacher) {
-                    const { data: allTeachers } = await supabaseClient.from('teachers').select('username');
-                    const list = (allTeachers && allTeachers.length) ? allTeachers.map(t => t.username).join(', ') : 'none found';
-                    showToast('❌ Teacher not found. Available: ' + list, true);
-                    return;
-                }
+                if (!teacher) { showToast('❌ Teacher not found', true); return; }
 
                 const hashedInput = await hashPassword(password);
                 let passwordOk = false;
-
-                if (teacher.password_hash) {
-                    passwordOk = (teacher.password_hash === hashedInput);
-                } else if (teacher.password) {
+                if (teacher.password_hash) passwordOk = (teacher.password_hash === hashedInput);
+                else if (teacher.password) {
                     passwordOk = (teacher.password === password);
                     if (passwordOk) {
                         supabaseClient.from('teachers').update({ password_hash: hashedInput }).eq('id', teacher.id)
                             .then(() => {}).catch(() => {});
                     }
                 }
-
-                if (!passwordOk) { showToast('❌ Invalid password. Please try again.', true); return; }
+                if (!passwordOk) { showToast('❌ Invalid password', true); return; }
 
                 currentUser = { role: 'teacher', id: teacher.id, name: teacher.name };
                 saveSession();
@@ -847,11 +852,9 @@
                 updateLoginUI();
                 teacherLocked.style.display = 'none';
                 teacherContent.style.display = 'block';
-
                 await loadClassesIntoCache();
                 populateClassDropdowns();
                 populateImportClassDropdowns();
-
                 document.querySelector('.tab-btn[data-tab="teacher"]').click();
                 teacherNameDisplay.textContent = 'Welcome, ' + teacher.name;
             } catch (err) {
@@ -871,11 +874,9 @@
             let result = '';
             const words = [];
             const asciiBitLength = ascii.length * 8;
-
             const hash = sha256Fallback.h = sha256Fallback.h || [];
-            const k    = sha256Fallback.k = sha256Fallback.k || [];
+            const k = sha256Fallback.k = sha256Fallback.k || [];
             let primeCounter = k.length;
-
             const isComposite = {};
             for (let candidate = 2; primeCounter < 64; candidate++) {
                 if (!isComposite[candidate]) {
@@ -884,7 +885,6 @@
                     k[primeCounter++] = (mp(candidate, 1/3) * maxWord) | 0;
                 }
             }
-
             ascii += '\x80';
             while (ascii.length % 64 - 56) ascii += '\x00';
             for (let i = 0; i < ascii.length; i++) {
@@ -894,7 +894,6 @@
             }
             words[words.length] = (asciiBitLength / maxWord) | 0;
             words[words.length] = asciiBitLength;
-
             for (let j = 0; j < words.length;) {
                 const w = words.slice(j, j += 16);
                 const oldHash = hash.slice(0);
@@ -920,7 +919,6 @@
                 }
                 for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
             }
-
             for (let i = 0; i < 8; i++) {
                 for (let j = 3; j + 1; j--) {
                     const b = (hash[i] >> (j * 8)) & 255;
@@ -936,9 +934,7 @@
                     const data = new TextEncoder().encode(password);
                     const hash = await crypto.subtle.digest('SHA-256', data);
                     return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
-                } catch (e) {
-                    console.warn('crypto.subtle failed, using JS fallback', e);
-                }
+                } catch (e) { console.warn('crypto.subtle failed', e); }
             }
             return sha256Fallback(password);
         }
@@ -947,12 +943,10 @@
             const pass = document.getElementById('adminLoginPassword').value.trim();
             if (!pass) { showToast('⚠️ Please enter admin password', true); return; }
             if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
             try {
                 const { data, error } = await supabaseClient.from('admin').select('password_hash').limit(1).maybeSingle();
                 if (error) { showToast('❌ Database error: ' + error.message, true); return; }
                 if (!data || !data.password_hash) { showToast('❌ Admin account not configured.', true); return; }
-
                 const hashedInput = await hashPassword(pass);
                 if (data.password_hash !== hashedInput) { showToast('❌ Invalid admin password', true); return; }
 
@@ -972,6 +966,7 @@
                 populateAnalysisClassDropdown();
                 loadAssignments();
                 loadStudents();
+                loadSmsLog();
                 setupAdminTabs();
             } catch (err) {
                 showToast('❌ Error: ' + err.message, true);
@@ -999,42 +994,23 @@
         async function ensureClassesExist() {
             if (!supabaseClient || !isConnected) return;
             try {
-                const { data: existing, error } = await supabaseClient
-                    .from('classes').select('grade, stream');
+                const { data: existing, error } = await supabaseClient.from('classes').select('grade, stream');
                 if (error) { console.warn('Cannot read classes:', error.message); return; }
-
-                const existingKeys = new Set(
-                    (existing || []).map(c => `${(c.grade||'').trim()}|${(c.stream||'').trim()}`)
-                );
-
-                const toInsert = CLASS_DEFINITIONS
-                    .map(c => {
-                        const parts = c.id.split('_');
-                        return { grade: parts[0], stream: parts[1], display_name: c.display };
-                    })
-                    .filter(r => !existingKeys.has(`${r.grade}|${r.stream}`));
-
-                if (toInsert.length === 0) {
-                    console.log(`✅ All ${CLASS_DEFINITIONS.length} classes already present`);
-                    return;
-                }
-
+                const existingKeys = new Set((existing || []).map(c => `${(c.grade||'').trim()}|${(c.stream||'').trim()}`));
+                const toInsert = CLASS_DEFINITIONS.map(c => {
+                    const parts = c.id.split('_');
+                    return { grade: parts[0], stream: parts[1], display_name: c.display };
+                }).filter(r => !existingKeys.has(`${r.grade}|${r.stream}`));
+                if (toInsert.length === 0) return;
                 const { error: insErr } = await supabaseClient.from('classes').insert(toInsert);
-                if (insErr) {
-                    console.warn('Could not insert missing classes:', insErr.message);
-                } else {
-                    console.log(`✅ Inserted ${toInsert.length} missing class(es):`, toInsert.map(r => r.display_name).join(', '));
-                }
+                if (insErr) console.warn('Could not insert classes:', insErr.message);
             } catch (e) { console.error('ensureClassesExist error:', e); }
         }
 
         async function loadClassesIntoCache() {
             if (!supabaseClient || !isConnected) return;
             try {
-                const { data, error } = await supabaseClient
-                    .from('classes')
-                    .select('id, grade, stream, display_name')
-                    .order('grade', { ascending: true });
+                const { data, error } = await supabaseClient.from('classes').select('id, grade, stream, display_name').order('grade', { ascending: true });
                 if (error) throw error;
                 applyClassData(data);
             } catch (e) {
@@ -1055,18 +1031,15 @@
             if (!drop) return;
             const currentValue = drop.value;
             drop.innerHTML = `<option value="">${firstOption || 'Select Class'}</option>`;
-
             const dbClasses = CLASS_LIST.filter(c => !String(c.id).includes('_'));
             const legacyClasses = CLASS_LIST.filter(c => String(c.id).includes('_'));
             const source = dbClasses.length > 0 ? dbClasses : legacyClasses;
-
             source.forEach(c => {
                 const o = document.createElement('option');
                 o.value = String(c.id);
                 o.textContent = c.display;
                 drop.appendChild(o);
             });
-
             if (currentValue) {
                 const exists = [...drop.options].some(o => o.value === currentValue);
                 if (exists) drop.value = currentValue;
@@ -1120,17 +1093,14 @@
                     showToast('⚠️ Supabase library not loaded. Please refresh.', true);
                     return;
                 }
-
                 supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
                     auth: { persistSession:false, autoRefreshToken:false, detectSessionInUrl:false }
                 });
-
                 supabaseClient.from('students').select('id', { count:'exact', head:true })
                     .then(({ data, error }) => {
                         if (error) {
                             setConnectionStatus('offline', 'Error');
                             showToast('❌ Database connection failed: ' + error.message, true);
-                            console.error('Connection error:', error);
                             return;
                         }
                         isConnected = true;
@@ -1141,12 +1111,10 @@
                     .catch(err => {
                         setConnectionStatus('offline', 'Error');
                         showToast('❌ Cannot connect to database: ' + err.message, true);
-                        console.error('Connection error:', err);
                     });
             } catch (e) {
                 setConnectionStatus('offline', 'Error');
                 showToast('❌ Initialization error: ' + e.message, true);
-                console.error('Init error:', e);
             }
         }
 
@@ -1164,7 +1132,7 @@
             } else if (u.role === 'admin') {
                 adminLocked.style.display = 'none';
                 adminContent.style.display = 'block';
-                loadAdminStats(); loadClasses(); loadAssignments(); loadStudents();
+                loadAdminStats(); loadClasses(); loadAssignments(); loadStudents(); loadSmsLog();
             } else if (u.role === 'student') {
                 studentNumber.value = u.id;
             }
@@ -1192,11 +1160,7 @@
         }
 
         async function loadAdminStats() {
-            if (!supabaseClient || !isConnected) {
-                totalStudents.textContent = '?'; totalTeachers.textContent = '?';
-                totalSubjects.textContent = '?'; totalResults.textContent = '?';
-                return;
-            }
+            if (!supabaseClient || !isConnected) return;
             try {
                 const { count: sc } = await supabaseClient.from('students').select('*', { count:'exact', head:true });
                 totalStudents.textContent = sc || 0;
@@ -1209,27 +1173,20 @@
         }
 
         async function loadClasses() {
-            if (!supabaseClient || !isConnected) {
-                classesTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">Database not connected</td></tr>`;
-                return;
-            }
+            if (!supabaseClient || !isConnected) return;
             try {
                 const { data, error } = await supabaseClient.from('classes').select('*').order('grade', { ascending:true });
                 if (error) throw error;
-
                 applyClassData(data);
-
                 populateClassDropdowns();
                 populateImportClassDropdowns();
                 populateBulkClassDropdown();
                 populateAnalysisClassDropdown();
                 fillClassDropdown(assignClassSelect2, 'Select Class');
-
                 if (!data || data.length === 0) {
                     classesTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No classes yet — add one below.</td></tr>`;
                     return;
                 }
-
                 let html = '';
                 data.forEach((c, i) => {
                     const displayName = c.display_name || `${c.grade} ${c.stream}`;
@@ -1243,7 +1200,6 @@
                     </tr>`;
                 });
                 classesTableBody.innerHTML = html;
-
                 data.forEach(c => {
                     supabaseClient.from('students').select('id', { count:'exact', head:true }).eq('class', String(c.id))
                         .then(({ count }) => {
@@ -1251,39 +1207,30 @@
                             if (row) row.textContent = count || 0;
                         }).catch(() => {});
                 });
-            } catch (e) {
-                console.error('Error loading classes:', e);
-                classesTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">Error loading classes</td></tr>`;
-            }
+            } catch (e) { console.error('Error loading classes:', e); }
         }
 
         window.deleteClass = function(id) {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             if (!confirm('Delete class?')) return;
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Not connected to database', true); return; }
+            if (!supabaseClient || !isConnected) { showToast('⚠️ Not connected', true); return; }
             supabaseClient.from('classes').delete().eq('id', id).then(() => {
-                showToast('✅ Deleted');
-                loadClasses();
+                showToast('✅ Deleted'); loadClasses();
             }).catch(err => showToast('❌ ' + err.message, true));
         };
 
         async function loadAssignments() {
-            if (!supabaseClient || !isConnected) {
-                if (assignmentsTableBody2) assignmentsTableBody2.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">Database not connected</td></tr>`;
-                return;
-            }
+            if (!supabaseClient || !isConnected) return;
             try {
                 const { data, error } = await supabaseClient
                     .from('teacher_subject_assignments')
                     .select('*, teachers(name), classes(display_name)')
                     .order('class_id');
                 if (error) throw error;
-
                 if (!data || data.length === 0) {
                     assignmentsTableBody2.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">No assignments found.</td></tr>`;
                     return;
                 }
-
                 let html = '';
                 data.forEach((a, i) => {
                     const classDisplay = a.classes ? (a.classes.display_name || a.class_id) : getClassDisplay(a.class_id);
@@ -1297,73 +1244,52 @@
                     </tr>`;
                 });
                 assignmentsTableBody2.innerHTML = html;
-            } catch (err) {
-                console.error('Error loading assignments:', err);
-                assignmentsTableBody2.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">Error loading assignments</td></tr>`;
-            }
+            } catch (err) { console.error('Error loading assignments:', err); }
         }
 
         window.removeAssignment = async function(classId, subject) {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             if (!confirm('Remove this assignment?')) return;
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Not connected to database', true); return; }
             try {
                 let q = supabaseClient.from('teacher_subject_assignments').delete().eq('class_id', classId);
                 if (subject) q = q.eq('subject', subject);
                 await q;
-                showToast('✅ Assignment removed');
-                loadAssignments();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
+                showToast('✅ Assignment removed'); loadAssignments();
+            } catch (err) { showToast('❌ Error: ' + err.message, true); }
         };
 
         assignTeacherBtn2.addEventListener('click', async function() {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
             const teacherId = assignTeacherSelect2.value;
-            const classId   = assignClassSelect2.value;
-            const subject   = assignSubjectSelect2.value;
-
-            if (!teacherId) { showToast('⚠️ Please select a teacher', true); return; }
-            if (!classId)   { showToast('⚠️ Please select a class',   true); return; }
-            if (!subject)   { showToast('⚠️ Please select a subject', true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
+            const classId = assignClassSelect2.value;
+            const subject = assignSubjectSelect2.value;
+            if (!teacherId || !classId || !subject) { showToast('⚠️ Select teacher, class & subject', true); return; }
             const classIdNum = parseInt(classId, 10);
             const classIdValue = isNaN(classIdNum) ? classId : classIdNum;
-
             try {
                 const { data: existing } = await supabaseClient
                     .from('teacher_subject_assignments').select('*')
                     .eq('class_id', classIdValue).eq('subject', subject).maybeSingle();
-
                 if (existing) {
-                    await supabaseClient.from('teacher_subject_assignments')
-                        .update({ teacher_id: teacherId })
+                    await supabaseClient.from('teacher_subject_assignments').update({ teacher_id: teacherId })
                         .eq('class_id', classIdValue).eq('subject', subject);
                 } else {
-                    await supabaseClient.from('teacher_subject_assignments')
-                        .insert({ teacher_id: teacherId, class_id: classIdValue, subject });
+                    await supabaseClient.from('teacher_subject_assignments').insert({ teacher_id: teacherId, class_id: classIdValue, subject });
                 }
-
-                const { data: teacher } = await supabaseClient.from('teachers').select('name').eq('id', teacherId).maybeSingle();
-                showToast(`✅ ${teacher ? teacher.name : 'Teacher'} assigned to ${subject} in this class!`);
+                showToast('✅ Teacher assigned');
                 loadAssignments();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
+            } catch (err) { showToast('❌ Error: ' + err.message, true); }
         });
 
         async function loadStudents() {
-            if (!supabaseClient || !isConnected) {
-                if (studentsTableBody2) studentsTableBody2.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">Database not connected</td></tr>`;
-                return;
-            }
+            if (!supabaseClient || !isConnected) return;
             try {
                 const { data, error } = await supabaseClient.from('students').select('*').order('name');
                 if (error) throw error;
-
                 if (!data || data.length === 0) {
-                    studentsTableBody2.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">No students found.</td></tr>`;
+                    studentsTableBody2.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No students found.</td></tr>`;
                     return;
                 }
-
                 let html = '';
                 data.forEach((s, i) => {
                     const classDisplay = getClassDisplay(s.class);
@@ -1372,132 +1298,94 @@
                         <td><strong>${s.student_number}</strong></td>
                         <td>${s.name}</td>
                         <td>${classDisplay}</td>
+                        <td>${s.guardian_phone ? formatPhoneDisplay(s.guardian_phone) : '—'}</td>
                         <td><button class="btn btn-sm btn-danger" onclick="window.deleteStudent('${s.id}')"><i class="fas fa-times"></i> Remove</button></td>
                     </tr>`;
                 });
                 studentsTableBody2.innerHTML = html;
-            } catch (err) {
-                console.error('Error loading students:', err);
-                studentsTableBody2.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-faint);">Error loading students</td></tr>`;
-            }
+            } catch (err) { console.error('Error loading students:', err); }
         }
 
         window.deleteStudent = async function(id) {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
             if (!confirm('Delete this student?')) return;
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Not connected to database', true); return; }
             try {
                 await supabaseClient.from('students').delete().eq('id', id);
                 showToast('✅ Student deleted');
                 loadStudents(); loadAdminStats(); loadClasses();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
+            } catch (err) { showToast('❌ Error: ' + err.message, true); }
         };
 
         addStudentBtn2.addEventListener('click', async function() {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
             const number = adminStudentNumber2.value.trim();
-            const name   = adminStudentName2.value.trim();
+            const name = adminStudentName2.value.trim();
             const className = adminStudentClass2.value;
-
-            if (!number)    { showToast('⚠️ Please enter student number', true); return; }
-            if (!name)      { showToast('⚠️ Please enter student name',   true); return; }
-            if (!className) { showToast('⚠️ Please select class',         true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
+            const phone = adminStudentPhone2 ? adminStudentPhone2.value.trim() : '';
+            if (!number || !name || !className) { showToast('⚠️ Fill all fields', true); return; }
             try {
                 const { error } = await supabaseClient.from('students')
-                    .insert({ student_number: number, name, class: String(className) });
+                    .insert({ student_number: number, name, class: String(className), guardian_phone: phone || null });
                 if (error) throw error;
-
-                showToast('✅ Student added successfully!');
+                showToast('✅ Student added');
                 adminStudentNumber2.value = '';
                 adminStudentName2.value = '';
                 adminStudentClass2.value = '';
+                if (adminStudentPhone2) adminStudentPhone2.value = '';
                 loadStudents(); loadAdminStats(); loadClasses();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
+            } catch (err) { showToast('❌ Error: ' + err.message, true); }
         });
 
         addTeacherBtn.addEventListener('click', async function() {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
-            const name     = adminTeacherName.value.trim();
+            const name = adminTeacherName.value.trim();
             const username = adminTeacherUsername.value.trim();
             const password = adminTeacherPassword.value.trim();
-
-            if (!name)     { showToast('⚠️ Please enter teacher name', true); return; }
-            if (!username) { showToast('⚠️ Please enter username',     true); return; }
-            if (!password) { showToast('⚠️ Please enter password',     true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
+            if (!name || !username || !password) { showToast('⚠️ Fill all fields', true); return; }
             try {
                 const password_hash = await hashPassword(password);
                 let { error } = await supabaseClient.from('teachers').insert({ name, username, password_hash });
-
                 if (error && /column .*password_hash.* does not exist/i.test(error.message)) {
                     ({ error } = await supabaseClient.from('teachers').insert({ name, username, password }));
                 }
                 if (error) throw error;
-
-                showToast('✅ Teacher added successfully!');
+                showToast('✅ Teacher added');
                 adminTeacherName.value = '';
                 adminTeacherUsername.value = '';
                 adminTeacherPassword.value = '';
-                loadAdminStats();
-                populateAdminDropdowns();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
+                loadAdminStats(); populateAdminDropdowns();
+            } catch (err) { showToast('❌ Error: ' + err.message, true); }
         });
 
         addClassBtn.addEventListener('click', async function() {
             if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
-            const grade  = newClassGrade.value;
+            const grade = newClassGrade.value;
             const stream = newClassStream.value;
-
-            if (!grade)  { showToast('⚠️ Please select a grade',  true); return; }
-            if (!stream) { showToast('⚠️ Please select a stream', true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
+            if (!grade || !stream) { showToast('⚠️ Select grade & stream', true); return; }
             try {
                 const displayName = grade + ' ' + stream;
                 const { error } = await supabaseClient.from('classes')
                     .insert({ grade, stream, display_name: displayName });
-                if (error) {
-                    if (/duplicate/i.test(error.message)) { showToast('❌ Class already exists', true); }
-                    else throw error;
-                    return;
-                }
-
-                showToast('✅ Class added successfully!');
-                newClassGrade.value = '';
-                newClassStream.value = '';
+                if (error) throw error;
+                showToast('✅ Class added');
+                newClassGrade.value = ''; newClassStream.value = '';
                 await loadClasses();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
+            } catch (err) { showToast('❌ Error: ' + err.message, true); }
         });
 
         loadStudentsBtn.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'teacher') {
-                showToast('🔒 Teacher login required', true);
-                return;
-            }
-
+            if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
             const classIdValue = teacherClass.value;
-            const subject      = teacherSubject.value;
-            const term         = teacherTerm.value;
-            const year         = teacherYear.value;
-            const testType     = teacherTestType.value;
-
-            if (!classIdValue || !subject || !term || !year || !testType) {
-                showToast('⚠️ Please select all fields', true);
-                return;
-            }
-            if (!supabaseClient || !isConnected) {
-                showToast('⚠️ Database not connected', true);
-                return;
-            }
+            const subject = teacherSubject.value;
+            const term = teacherTerm.value;
+            const year = teacherYear.value;
+            const testType = teacherTestType.value;
+            if (!classIdValue || !subject || !term || !year || !testType) { showToast('⚠️ Select all fields', true); return; }
+            if (!supabaseClient || !isConnected) { showToast('⚠️ DB not connected', true); return; }
 
             let classKey = String(classIdValue);
-            let legacyDisplay = null;
-            let legacyId = null;
-
-            if (/[A-Za-z]/.test(classKey) && classKey.includes('_')) {
+            let legacyDisplay = null, legacyId = null;
+            if (classKey.includes('_')) {
                 const match = CLASS_DEFINITIONS.find(c => c.id === classKey);
                 if (match) {
                     legacyDisplay = match.display;
@@ -1508,73 +1396,34 @@
                 legacyDisplay = CLASS_CACHE[classKey] || null;
                 legacyId = classKey;
             }
-
             const candidates = new Set();
             candidates.add(String(classIdValue));
             if (legacyDisplay) candidates.add(String(legacyDisplay));
             if (legacyId != null) candidates.add(String(legacyId));
             const candidateList = [...candidates].filter(Boolean);
 
-            console.log('🔍 Loading students for class candidates:', candidateList);
-
             try {
                 showToast('🔄 Loading students...');
-
                 const { data: students, error } = await supabaseClient
-                    .from('students')
-                    .select('id, name, student_number, class')
-                    .in('class', candidateList)
-                    .order('name');
-
+                    .from('students').select('id, name, student_number, class')
+                    .in('class', candidateList).order('name');
                 if (error) throw error;
-
                 if (!students || students.length === 0) {
-                    const { data: sample } = await supabaseClient
-                        .from('students')
-                        .select('class')
-                        .limit(50);
-
-                    const foundClasses = [...new Set((sample || []).map(s => s.class))].filter(Boolean);
-                    const prettyClasses = foundClasses.map(c => `"${c}" → ${getClassDisplay(c)}`).join(' | ');
-
-                    console.warn('❌ No students for candidates:', candidateList);
-                    console.warn('📋 Classes that DO have students:', foundClasses);
-
-                    showToast(
-                        `⚠️ No students found for "${getClassDisplay(classIdValue)}". ` +
-                        (prettyClasses ? `Existing classes: ${prettyClasses}` : 'No students registered yet.'),
-                        true
-                    );
-
                     resultsTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No students in this class.</td></tr>`;
                     resultsEntry.style.display = 'block';
                     return;
                 }
-
-                console.log(`✅ Found ${students.length} students`);
-
                 const studentIds = students.map(s => s.id);
-                const { data: results, error: rError } = await supabaseClient
-                    .from('results')
-                    .select('student_id, score, comment')
+                const { data: results } = await supabaseClient
+                    .from('results').select('student_id, score, comment')
                     .in('student_id', studentIds)
-                    .eq('subject', subject)
-                    .eq('term', term)
-                    .eq('year', year)
-                    .eq('test_type', testType);
-
-                if (rError) console.warn('Could not fetch existing results:', rError);
-
+                    .eq('subject', subject).eq('term', term).eq('year', year).eq('test_type', testType);
                 const resultsMap = {};
                 (results || []).forEach(r => { resultsMap[r.student_id] = r; });
-
                 displayResultsEntryWithScores(students, subject, term, year, testType, resultsMap);
                 resultsEntry.style.display = 'block';
-                showToast(`✅ ${students.length} students loaded, ${results ? results.length : 0} existing scores`);
-            } catch (err) {
-                showToast('❌ Error: ' + err.message, true);
-                console.error(err);
-            }
+                showToast(`✅ ${students.length} students loaded`);
+            } catch (err) { showToast('❌ Error: ' + err.message, true); }
         });
 
         function displayResultsEntryWithScores(students, subject, term, year, testType, resultsMap) {
@@ -1589,7 +1438,7 @@
                     <td>${i+1}</td>
                     <td><strong>${s.name}</strong></td>
                     <td>${s.student_number}</td>
-                    <td><input type="number" min="0" max="100" class="score-input" value="${score}" style="width:70px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--border);text-align:center;"></td>
+                    <td><input type="number" min="0" max="100" class="score-input" value="${score}"></td>
                     <td class="grade-display ${gradeClass}" style="text-align:center;">${grade}</td>
                     <td><input type="text" class="comment-input" value="${comment}" placeholder="Comment..." style="width:100%;padding:6px 8px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;"></td>
                 </tr>`;
@@ -1612,6 +1461,50 @@
             });
         }
 
+        saveResultsBtn.addEventListener('click', async function() {
+            if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
+            const subject = teacherSubject.value;
+            const term = teacherTerm.value;
+            const year = teacherYear.value;
+            const testType = teacherTestType.value;
+            if (!subject || !term || !year || !testType) { showToast('⚠️ Missing context', true); return; }
+
+            const rows = document.querySelectorAll('#resultsTableBody tr[data-student-id]');
+            const updates = [];
+            rows.forEach(row => {
+                const studentId = row.dataset.studentId;
+                const score = row.querySelector('.score-input')?.value?.trim();
+                const comment = row.querySelector('.comment-input')?.value?.trim() || '';
+                if (!score) return;
+                updates.push({ student_id: studentId, subject, term, year, test_type: testType, score: parseInt(score, 10), comment });
+            });
+            if (!updates.length) { showToast('⚠️ No scores entered', true); return; }
+
+            saveResultsBtn.disabled = true;
+            saveResultsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            let saved = 0, failed = 0;
+
+            for (const u of updates) {
+                try {
+                    const { data: existing } = await supabaseClient
+                        .from('results').select('id')
+                        .eq('student_id', u.student_id).eq('subject', u.subject)
+                        .eq('term', u.term).eq('year', u.year).eq('test_type', u.test_type).maybeSingle();
+                    if (existing) {
+                        const { error } = await supabaseClient.from('results').update({ score: u.score, comment: u.comment }).eq('id', existing.id);
+                        if (error) throw error;
+                    } else {
+                        const { error } = await supabaseClient.from('results').insert(u);
+                        if (error) throw error;
+                    }
+                    saved++;
+                } catch (e) { failed++; console.error('Save err:', e); }
+            }
+            saveResultsBtn.disabled = false;
+            saveResultsBtn.innerHTML = '<i class="fas fa-save"></i> Save All';
+            showToast(`✅ Saved ${saved}${failed ? ` · Failed ${failed}` : ''}`);
+        });
+
         function getGrade(score) {
             if (score >= 80) return 'A';
             if (score >= 70) return 'B';
@@ -1630,869 +1523,167 @@
             return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
         }
 
-        async function findStudentByNumber(rawInput) {
-            if (!rawInput) return { student: null, error: null };
-            const base = String(rawInput).trim();
-            const candidates = new Set();
-            candidates.add(base);
-            candidates.add(base.replace(/\s+/g, ''));
-            candidates.add(base.replace(/\s*-\s*/g, '-'));
-            candidates.add(base.replace(/[-\s]+/g, ''));
-            const digitsOnly = base.replace(/\D/g, '');
-            if (digitsOnly.length >= 6) {
-                const year = digitsOnly.slice(0, 4);
-                const rest = digitsOnly.slice(4);
-                candidates.add(`${year}-${rest}`);
-                candidates.add(`${year}${rest}`);
-                candidates.add(`${year}/${rest}`);
-            }
-            const candidateList = [...candidates].filter(Boolean);
-            let lastError = null;
-
-            for (const candidate of candidateList) {
-                const { data, error } = await supabaseClient.from('students').select('*').eq('student_number', candidate).maybeSingle();
-                if (error) { lastError = error; continue; }
-                if (data) return { student: data, error: null };
-            }
-            try {
-                const safe = base.replace(/[%_]/g, '');
-                const { data: likeData, error: likeErr } = await supabaseClient
-                    .from('students').select('*').ilike('student_number', `%${safe}%`).limit(5);
-                if (likeErr) lastError = likeErr;
-                else if (likeData && likeData.length === 1) return { student: likeData[0], error: null };
-                else if (likeData && likeData.length > 1) {
-                    return { student: null, error: new Error('Multiple students match "' + base + '": ' +
-                        likeData.map(s => s.student_number + ' (' + s.name + ')').join(', ')) };
-                }
-            } catch (e) { lastError = e; }
-            return { student: null, error: lastError };
+        /* ===================== YOOLA SMS MODULE ===================== */
+        function formatPhoneDisplay(raw) {
+            if (!raw) return '—';
+            const d = String(raw).replace(/\D/g, '');
+            if (d.length === 12 && d.startsWith('260')) return `+260 ${d.slice(3,6)} ${d.slice(6,9)} ${d.slice(9)}`;
+            if (d.length === 10 && d.startsWith('0')) return `0${d.slice(1,4)} ${d.slice(4,7)} ${d.slice(7)}`;
+            return raw;
         }
 
-        function renderStudentInfoCard(student, term, year) {
-            const classDisplay = getClassDisplay(student.class);
-            return `
-                <div class="student-info-box">
-                    <div class="info-item"><span class="label"><i class="fas fa-user"></i> Full Name</span>
-                        <span class="value">${escapeHtml(student.name)}</span></div>
-                    <div class="info-item"><span class="label"><i class="fas fa-id-card"></i> Student Number</span>
-                        <span class="value">${escapeHtml(student.student_number)}</span></div>
-                    <div class="info-item"><span class="label"><i class="fas fa-users"></i> Class</span>
-                        <span class="value class-badge"><i class="fas fa-graduation-cap"></i> ${escapeHtml(classDisplay)}</span></div>
-                    <div class="info-item"><span class="label"><i class="fas fa-calendar-alt"></i> Term &amp; Year</span>
-                        <span class="value">Term ${escapeHtml(term)} · ${escapeHtml(year)}</span></div>
-                </div>`;
+        function buildSmsMessage({ name, subject, score, grade, term, year, testType }) {
+            const testLabel = testType === 'test_1' ? 'Test 1' : testType === 'mid_test' ? 'Mid Term' : testType === 'end_term_test' ? 'End Term' : 'Test';
+            const school = getCurrentSchool().name.replace(/\s+/g, ' ').trim();
+            return `${school}: ${name} scored ${score}% (${grade}) in ${subject} — ${testLabel}, Term ${term} ${year}.`;
         }
 
-        async function generateAnalysisReport() {
-            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
+        async function loadPhonesForStudents(studentIds) {
+            if (!supabaseClient || !isConnected || !studentIds.length) return;
+            const { data, error } = await supabaseClient.from('students').select('id, guardian_phone').in('id', studentIds);
+            if (error) { showToast('❌ Could not load phones: ' + error.message, true); return; }
+            phoneCache = {};
+            (data || []).forEach(s => { phoneCache[s.id] = s.guardian_phone || ''; });
+        }
 
-            const classId  = analysisClassSelect.value;
-            const subject  = analysisSubjectSelect.value;
-            const term     = analysisTermSelect.value;
-            const year     = analysisYearSelect.value;
-            const testType = analysisTestTypeSelect.value;
+        function collectEnteredScores() {
+            const rows = document.querySelectorAll('#resultsTableBody tr[data-student-id]');
+            const out = [];
+            rows.forEach(row => {
+                const studentId = row.dataset.studentId;
+                const name = row.querySelector('td:nth-child(2)')?.textContent?.trim() || 'Student';
+                const number = row.querySelector('td:nth-child(3)')?.textContent?.trim() || '';
+                const score = row.querySelector('.score-input')?.value?.trim();
+                const grade = row.querySelector('.grade-display')?.textContent?.trim() || '';
+                if (!score) return;
+                out.push({ student_id: studentId, student_name: name, student_number: number, score: parseInt(score, 10), grade });
+            });
+            return out;
+        }
 
-            if (!term || !year || !testType) { showToast('⚠️ Please select term, year and test type', true); return; }
+        async function sendResultsSMS() {
+            if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
             if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
 
+            const subject = teacherSubject.value;
+            const term = teacherTerm.value;
+            const year = teacherYear.value;
+            const testType = teacherTestType.value;
+            if (!subject || !term || !year || !testType) { showToast('⚠️ Load a class first', true); return; }
+
+            const scores = collectEnteredScores();
+            if (!scores.length) { showToast('⚠️ No scores entered yet', true); return; }
+
+            await loadPhonesForStudents(scores.map(s => s.student_id));
+
+            const items = [];
+            const missing = [];
+            scores.forEach(s => {
+                const phone = phoneCache[s.student_id];
+                if (!phone) { missing.push(s.student_name); return; }
+                items.push({
+                    student_id: s.student_id,
+                    student_number: s.student_number,
+                    student_name: s.student_name,
+                    phone,
+                    message: buildSmsMessage({ name: s.student_name, subject, score: s.score, grade: s.grade, term, year, testType }),
+                    subject, term, year, test_type: testType
+                });
+            });
+
+            if (!items.length) { showToast('⚠️ No students have guardian phones. Add them in Admin → Learners Work.', true); return; }
+
+            const msg = missing.length
+                ? `${missing.length} student(s) have no phone:\n${missing.slice(0, 10).join(', ')}${missing.length > 10 ? ' …' : ''}\n\nSend to ${items.length} parent(s)?`
+                : `Send result SMS to ${items.length} parent(s)?\n\nSubject: ${subject}\nTerm ${term}, ${year} (${testType})`;
+            if (!confirm(msg)) return;
+
+            const btn = sendResultsSmsBtn;
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sending ${items.length} SMS...`;
+
             try {
-                showToast('🔄 Generating analysis...');
-
-                let candidates = null;
-                if (classId) {
-                    const display = getClassDisplay(classId);
-                    candidates = [String(classId)];
-                    if (display && display !== 'N/A') candidates.push(String(display));
-                }
-
-                let sQ = supabaseClient.from('students').select('id, name, student_number, class');
-                if (classId) sQ = sQ.in('class', candidates);
-                const { data: students, error: sErr } = await sQ;
-                if (sErr) throw sErr;
-
-                if (!students || students.length === 0) {
-                    showToast('⚠️ No students found for this selection', true);
-                    analysisResultsArea.style.display = 'none';
-                    return;
-                }
-
-                const studentIds = students.map(s => s.id);
-                let rQ = supabaseClient.from('results')
-                    .select('student_id, subject, score, test_type')
-                    .in('student_id', studentIds).eq('term', term).eq('year', year);
-                if (subject) rQ = rQ.eq('subject', subject);
-                if (testType !== 'combined') rQ = rQ.eq('test_type', testType);
-
-                const { data: results, error: rErr } = await rQ;
-                if (rErr) throw rErr;
-
-                const studentMap = {};
-                students.forEach(s => { studentMap[s.id] = { ...s, subjects: {} }; });
-                (results || []).forEach(r => {
-                    const rec = studentMap[r.student_id]; if (!rec) return;
-                    if (!rec.subjects[r.subject]) rec.subjects[r.subject] = {};
-                    rec.subjects[r.subject][r.test_type] = r.score;
+                const res = await fetch(`${SUPABASE_URL}/functions/v1/send-results-sms`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+                    body: JSON.stringify({ items })
                 });
-
-                const rows = [];
-                Object.values(studentMap).forEach(rec => {
-                    const subjectScores = {};
-                    Object.keys(rec.subjects).forEach(subj => {
-                        const entry = rec.subjects[subj];
-                        let resolved = null;
-                        if (testType === 'combined') {
-                            let scores = [entry.test_1, entry.mid_test, entry.end_term_test].filter(s => s != null);
-                            if (scores.length > 0) resolved = Math.round(scores.reduce((a,b)=>a+b, 0) / scores.length);
-                        } else {
-                            resolved = entry[testType] != null ? entry[testType] : null;
-                        }
-                        if (resolved != null) subjectScores[subj] = resolved;
-                    });
-                    const vals = Object.values(subjectScores);
-                    if (vals.length === 0) return;
-                    const avg = Math.round(vals.reduce((a,b) => a+b, 0) / vals.length);
-                    rows.push({ id: rec.id, name: rec.name, number: rec.student_number, classId: rec.class,
-                                subjectScores, average: avg, grade: getGrade(avg) });
-                });
-
-                if (rows.length === 0) {
-                    showToast('⚠️ No results found for this selection', true);
-                    analysisResultsArea.style.display = 'none';
-                    return;
+                if (!res.ok) {
+                    const text = await res.text();
+                    throw new Error(`SMS service ${res.status}: ${text}`);
                 }
-
-                rows.sort((a, b) => b.average - a.average);
-                rows.forEach((r, i) => r.rank = i + 1);
-
-                const scores = rows.map(r => r.average);
-                const classAverage = Math.round(scores.reduce((a,b) => a+b, 0) / scores.length);
-                const highest = Math.max(...scores);
-                const lowest  = Math.min(...scores);
-                const passRate = Math.round((scores.filter(s => s >= 50).length / scores.length) * 100);
-
-                const gradeCounts = { A:0, B:0, C:0, D:0, E:0 };
-                rows.forEach(r => gradeCounts[r.grade]++);
-
-                currentAnalysisData = { rows, classAverage, highest, lowest, passRate, gradeCounts, classId, subject, term, year, testType };
-                renderAnalysisReport(currentAnalysisData);
-                showToast(`✅ Analysis generated for ${rows.length} students`);
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
+                const result = await res.json();
+                showToast(`✅ Sent: ${result.sent} · Failed: ${result.failed} · Skipped: ${result.skipped}`);
+                loadSmsLog();
+            } catch (err) {
+                console.error('SMS error:', err);
+                showToast('❌ ' + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = original;
+            }
         }
 
-        function renderAnalysisReport(data) {
-            const { rows, classAverage, highest, passRate, gradeCounts, classId, subject, term, year, testType } = data;
-            const classLabel   = classId ? getClassDisplay(classId) : 'All Classes';
-            const subjectLabel = subject || 'All Subjects';
-            
-            let testTypeLabel = '';
-            if (testType === 'test_1') testTypeLabel = 'Test 1';
-            else if (testType === 'mid_test') testTypeLabel = 'Mid Test';
-            else if (testType === 'end_term_test') testTypeLabel = 'End of Term Test';
-            else testTypeLabel = 'Combined (All Tests)';
-
-            analysisSummaryTitle.textContent = `${classLabel} · ${subjectLabel} · Term ${term} ${year} · ${testTypeLabel}`;
-
-            analysisStatCards.innerHTML = `
-                <div class="stat-card"><div class="icon"><i class="fas fa-users"></i></div><div class="number">${rows.length}</div><div class="label">Students</div></div>
-                <div class="stat-card"><div class="icon"><i class="fas fa-chart-line"></i></div><div class="number">${classAverage}%</div><div class="label">Class Average</div></div>
-                <div class="stat-card"><div class="icon"><i class="fas fa-arrow-up"></i></div><div class="number">${highest}%</div><div class="label">Highest</div></div>
-                <div class="stat-card"><div class="icon"><i class="fas fa-check-circle"></i></div><div class="number">${passRate}%</div><div class="label">Pass Rate (≥50%)</div></div>`;
-
-            const gradeColors = { A:'#2e7d32', B:'#0d47a1', C:'#e65100', D:'#6a1b9a', E:'#c62828' };
-            let barsHtml = '';
-            ['A','B','C','D','E'].forEach(g => {
-                const count = gradeCounts[g] || 0;
-                const pct = rows.length ? Math.round((count / rows.length) * 100) : 0;
-                barsHtml += `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                    <div style="width:24px;font-weight:700;color:${gradeColors[g]};">${g}</div>
-                    <div style="flex:1;background:var(--paper);border-radius:8px;overflow:hidden;height:20px;">
-                        <div style="width:${pct}%;background:${gradeColors[g]};height:100%;border-radius:8px;"></div>
-                    </div>
-                    <div style="width:50px;text-align:right;font-size:12px;color:var(--ink-soft);">${count} (${pct}%)</div>
-                </div>`;
-            });
-            analysisGradeDistribution.innerHTML = barsHtml;
-
-            const isSingleSubject = !!subject;
-            let tableHtml = `<thead>
+        async function loadSmsLog() {
+            const body = document.getElementById('smsLogTableBody');
+            if (!body || !supabaseClient || !isConnected) return;
+            const { data, error } = await supabaseClient.from('sms_logs').select('*').order('created_at', { ascending: false }).limit(100);
+            if (error) { console.warn('SMS log error:', error); return; }
+            if (!data || data.length === 0) {
+                body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-faint);">No SMS sent yet.</td></tr>`;
+                return;
+            }
+            body.innerHTML = data.map((r, i) => `
                 <tr>
-                    <th>Rank</th>
-                    <th>Student Number</th>
-                    <th>Name</th>
-                    <th>Class</th>
-                    ${isSingleSubject ? '<th>Score</th>' : ''}
-                    <th>Average</th>
-                    <th>Grade</th>
-                </tr>
-            </thead><tbody>`;
-            rows.forEach(r => {
-                const cls = getGradeClass(r.average);
-                tableHtml += `<tr>
-                    <td>${r.rank}</td>
-                    <td>${escapeHtml(r.number)}</td>
-                    <td>${escapeHtml(r.name)}</td>
-                    <td>${escapeHtml(getClassDisplay(r.classId))}</td>
-                    ${isSingleSubject ? `<td>${r.average}%</td>` : ''}
-                    <td><strong>${r.average}%</strong></td>
-                    <td><span class="badge ${cls}">${r.grade}</span></td>
-                </tr>`;
-            });
-            tableHtml += '</tbody>';
-            analysisTable.innerHTML = tableHtml;
-
-            analysisResultsArea.style.display = 'block';
-            analysisDownloadExcelBtn.style.display = 'inline-flex';
-            analysisDownloadPdfBtn.style.display = 'inline-flex';
+                    <td>${i+1}</td>
+                    <td>${escapeHtml(r.student_name || '')}</td>
+                    <td>${escapeHtml(formatPhoneDisplay(r.phone))}</td>
+                    <td>${escapeHtml(r.subject || '')}</td>
+                    <td><span class="badge ${r.status === 'sent' ? 'badge-success' : 'badge-danger'}">${r.status}</span></td>
+                    <td>${new Date(r.created_at).toLocaleString()}</td>
+                </tr>`).join('');
         }
 
-        generateAnalysisBtn.addEventListener('click', generateAnalysisReport);
+        if (sendResultsSmsBtn) sendResultsSmsBtn.addEventListener('click', sendResultsSMS);
 
-        analysisDownloadExcelBtn.addEventListener('click', function() {
-            if (!currentAnalysisData) return;
-            const { rows, classId, subject, term, year, testType } = currentAnalysisData;
-            const wsData = [
-                ['Rank', 'Student Number', 'Name', 'Class', 'Average', 'Grade']
-            ];
-            rows.forEach(r => {
-                wsData.push([r.rank, r.number, r.name, getClassDisplay(r.classId), r.average + '%', r.grade]);
-            });
-            const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet(wsData);
-            XLSX.utils.book_append_sheet(wb, ws, 'Analysis');
-            const clsLabel = classId ? getClassDisplay(classId) : 'All';
-            XLSX.writeFile(wb, `analysis_${clsLabel}_${subject || 'all'}_T${term}_${year}.xlsx`);
-            showToast('✅ Excel downloaded');
-        });
-
-        analysisDownloadPdfBtn.addEventListener('click', function() {
-            window.print();
-        });
-
+        // Existing view results button handler (student portal)
         viewResultsBtn.addEventListener('click', async function() {
-            const number = studentNumber.value.trim();
+            const num = studentNumber.value.trim();
             const term = studentTerm.value;
             const year = studentYear.value;
-
-            if (!number) { showToast('⚠️ Please enter your student number', true); return; }
-            if (!term || !year) { showToast('⚠️ Please select term and year', true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
+            if (!num || !term || !year) { showToast('⚠️ Enter number, term & year', true); return; }
+            studentResults.style.display = 'block';
+            studentInfo.innerHTML = `<div style="padding:12px;color:var(--ink-faint);">Loading...</div>`;
+            resultsContent.innerHTML = '';
             try {
-                showToast('🔄 Looking up your results...');
-                const { student, error } = await findStudentByNumber(number);
-                if (error) { showToast('❌ ' + error.message, true); return; }
-                if (!student) { showToast('❌ Student not found: ' + number, true); return; }
-
-                studentInfo.innerHTML = renderStudentInfoCard(student, term, year);
-
-                const { data: results, error: rErr } = await supabaseClient
-                    .from('results')
-                    .select('*')
-                    .eq('student_id', student.id)
-                    .eq('term', term)
-                    .eq('year', year);
-
-                if (rErr) throw rErr;
-
-                if (!results || results.length === 0) {
-                    resultsContent.innerHTML = `<div style="text-align:center;padding:40px;color:var(--ink-faint);">
-                        <i class="fas fa-inbox" style="font-size:48px;margin-bottom:16px;display:block;color:var(--border-strong);"></i>
-                        <p>No results found for Term ${escapeHtml(term)}, ${escapeHtml(year)}.</p>
-                    </div>`;
-                    studentResults.style.display = 'block';
-                    return;
-                }
-
-                const bySubject = {};
-                results.forEach(r => {
-                    if (!bySubject[r.subject]) bySubject[r.subject] = {};
-                    bySubject[r.subject][r.test_type] = r;
+                const { data: student } = await supabaseClient.from('students').select('*').eq('student_number', num).maybeSingle();
+                if (!student) { showToast('⚠️ Student not found', true); return; }
+                studentInfo.innerHTML = `<div class="student-info-box"><div class="info-item"><span class="label">Name</span><span class="value">${escapeHtml(student.name)}</span></div><div class="info-item"><span class="label">Number</span><span class="value">${escapeHtml(student.student_number)}</span></div><div class="info-item"><span class="label">Class</span><span class="value class-badge">${escapeHtml(getClassDisplay(student.class))}</span></div><div class="info-item"><span class="label">Term</span><span class="value">${escapeHtml(term)} · ${escapeHtml(year)}</span></div></div>`;
+                const { data: results } = await supabaseClient.from('results').select('*').eq('student_id', student.id).eq('term', term).eq('year', year);
+                if (!results || results.length === 0) { resultsContent.innerHTML = `<p style="color:var(--ink-faint);padding:12px;">No results found.</p>`; return; }
+                const bySubj = {};
+                results.forEach(r => { if (!bySubj[r.subject]) bySubj[r.subject] = {}; bySubj[r.subject][r.test_type] = r; });
+                let html = `<div class="table-wrapper"><table><thead><tr><th>Subject</th><th>Test 1</th><th>Mid Term</th><th>End Term</th><th>Average</th><th>Grade</th></tr></thead><tbody>`;
+                Object.keys(bySubj).sort().forEach(subj => {
+                    const e = bySubj[subj];
+                    const t1 = e.test_1?.score ?? '-', mt = e.mid_test?.score ?? '-', et = e.end_term_test?.score ?? '-';
+                    const vals = [e.test_1?.score, e.mid_test?.score, e.end_term_test?.score].filter(v => v != null);
+                    const avg = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : '-';
+                    const grade = avg !== '-' ? getGrade(avg) : '-';
+                    html += `<tr><td><strong>${escapeHtml(subj)}</strong></td><td>${t1}</td><td>${mt}</td><td>${et}</td><td><strong>${avg}${avg !== '-' ? '%' : ''}</strong></td><td><span class="grade-display ${avg !== '-' ? getGradeClass(avg) : ''}">${grade}</span></td></tr>`;
                 });
-
-                let html = `<div class="table-wrapper"><table>
-                    <thead><tr>
-                        <th>#</th><th>Subject</th><th>Test 1</th><th>Mid Test</th><th>End Term</th><th>Combined</th><th>Grade</th>
-                    </tr></thead><tbody>`;
-
-                let idx = 0;
-                Object.keys(bySubject).sort().forEach(subj => {
-                    idx++;
-                    const entry = bySubject[subj];
-                    const t1 = entry.test_1 ? entry.test_1.score : null;
-                    const mt = entry.mid_test ? entry.mid_test.score : null;
-                    const et = entry.end_term_test ? entry.end_term_test.score : null;
-                    const vals = [t1, mt, et].filter(v => v != null);
-                    const combined = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length) : null;
-                    const grade = combined != null ? getGrade(combined) : '-';
-                    const gradeCls = combined != null ? getGradeClass(combined) : '';
-                    html += `<tr>
-                        <td>${idx}</td>
-                        <td><strong>${escapeHtml(subj)}</strong></td>
-                        <td>${t1 != null ? t1 + '%' : '-'}</td>
-                        <td>${mt != null ? mt + '%' : '-'}</td>
-                        <td>${et != null ? et + '%' : '-'}</td>
-                        <td><strong>${combined != null ? combined + '%' : '-'}</strong></td>
-                        <td>${combined != null ? `<span class="badge ${gradeCls}">${grade}</span>` : '-'}</td>
-                    </tr>`;
-                });
-                html += '</tbody></table></div>';
+                html += `</tbody></table></div>`;
                 resultsContent.innerHTML = html;
-                studentResults.style.display = 'block';
-                showToast('✅ Results loaded');
-            } catch (err) {
-                showToast('❌ Error: ' + err.message, true);
-                console.error(err);
-            }
-        });
-
-        downloadResultsBtn.addEventListener('click', function() {
-            window.print();
-        });
-
-        saveResultsBtn.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
-            const subject = teacherSubject.value;
-            const term    = teacherTerm.value;
-            const year    = teacherYear.value;
-            const testType = teacherTestType.value;
-
-            if (!subject || !term || !year || !testType) { showToast('⚠️ Missing selection', true); return; }
-
-            const rows = document.querySelectorAll('#resultsTableBody tr[data-student-id]');
-            if (rows.length === 0) { showToast('⚠️ No students to save', true); return; }
-
-            try {
-                let saved = 0;
-                for (const row of rows) {
-                    const studentId = row.dataset.studentId;
-                    const scoreInput = row.querySelector('.score-input');
-                    const commentInput = row.querySelector('.comment-input');
-                    const scoreVal = scoreInput.value.trim();
-                    if (scoreVal === '') continue;
-                    const score = parseInt(scoreVal, 10);
-                    if (isNaN(score) || score < 0 || score > 100) continue;
-                    const comment = commentInput.value.trim();
-
-                    const { data: existing } = await supabaseClient
-                        .from('results')
-                        .select('id')
-                        .eq('student_id', studentId)
-                        .eq('subject', subject)
-                        .eq('term', term)
-                        .eq('year', year)
-                        .eq('test_type', testType)
-                        .maybeSingle();
-
-                    if (existing) {
-                        await supabaseClient.from('results').update({ score, comment }).eq('id', existing.id);
-                    } else {
-                        await supabaseClient.from('results').insert({
-                            student_id: studentId, subject, term, year, test_type: testType, score, comment
-                        });
-                    }
-                    saved++;
-                }
-                showToast(`✅ Saved ${saved} result(s)`);
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
-        });
-
-        /* ===== EXCEL IMPORT (TEACHER) ===== */
-        teacherImportArea.addEventListener('click', () => teacherFileInput.click());
-        teacherFileInput.addEventListener('change', function() {
-            if (this.files && this.files[0]) handleTeacherFile(this.files[0]);
-        });
-        ['dragover','dragenter'].forEach(evt => teacherImportArea.addEventListener(evt, e => { e.preventDefault(); teacherImportArea.classList.add('dragover'); }));
-        ['dragleave','drop'].forEach(evt => teacherImportArea.addEventListener(evt, e => { e.preventDefault(); teacherImportArea.classList.remove('dragover'); }));
-        teacherImportArea.addEventListener('drop', function(e) {
-            if (e.dataTransfer.files && e.dataTransfer.files[0]) handleTeacherFile(e.dataTransfer.files[0]);
-        });
-
-        function handleTeacherFile(file) {
-            if (!file.name.match(/\.(xlsx|xls)$/i)) { showToast('❌ Please upload .xlsx or .xls file', true); return; }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const wb = XLSX.read(data, { type: 'array' });
-                    const ws = wb.Sheets[wb.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(ws, { header: 1 });
-                    if (!json || json.length < 2) { showToast('❌ File is empty or missing data', true); return; }
-
-                    const header = json[0].map(h => String(h || '').trim().toLowerCase());
-                    const numIdx = header.findIndex(h => h.includes('number') || h.includes('student'));
-                    const scoreIdx = header.findIndex(h => h.includes('score') || h.includes('mark'));
-
-                    if (numIdx === -1 || scoreIdx === -1) {
-                        showToast('❌ File must have "Student Number" and "Score" columns', true);
-                        return;
-                    }
-
-                    const records = [];
-                    for (let i = 1; i < json.length; i++) {
-                        const row = json[i];
-                        if (!row || !row[numIdx]) continue;
-                        const num = String(row[numIdx]).trim();
-                        const score = parseFloat(row[scoreIdx]);
-                        if (!num || isNaN(score)) continue;
-                        records.push({ student_number: num, score: Math.round(score) });
-                    }
-
-                    if (records.length === 0) { showToast('❌ No valid records found', true); return; }
-
-                    teacherImportData = records;
-                    let html = '<table><thead><tr><th>#</th><th>Student Number</th><th>Score</th></tr></thead><tbody>';
-                    records.forEach((r, i) => {
-                        html += `<tr><td>${i+1}</td><td>${escapeHtml(r.student_number)}</td><td>${r.score}%</td></tr>`;
-                    });
-                    html += '</tbody></table>';
-                    teacherImportPreview.innerHTML = html;
-                    teacherImportPreview.style.display = 'block';
-                    teacherImportBtn.style.display = 'inline-flex';
-                    teacherImportClearBtn.style.display = 'inline-flex';
-                    teacherImportStatus.textContent = `✅ ${records.length} records ready to import`;
-                } catch (err) {
-                    showToast('❌ Failed to parse file: ' + err.message, true);
-                    console.error(err);
-                }
-            };
-            reader.readAsArrayBuffer(file);
-        }
-
-        teacherImportClearBtn.addEventListener('click', function() {
-            teacherImportData = null;
-            teacherImportPreview.innerHTML = '';
-            teacherImportPreview.style.display = 'none';
-            teacherImportBtn.style.display = 'none';
-            teacherImportClearBtn.style.display = 'none';
-            teacherImportStatus.textContent = '';
-            teacherFileInput.value = '';
-        });
-
-        teacherImportLoadBtn.addEventListener('click', function() {
-            const cls = teacherImportClass.value;
-            const subj = teacherImportSubject.value;
-            const term = teacherImportTerm.value;
-            const year = teacherImportYear.value;
-            const tt = teacherImportTestType.value;
-            if (!cls || !subj || !term || !year || !tt) { showToast('⚠️ Select all import fields first', true); return; }
-            showToast('🔄 Ready to upload Excel file');
-        });
-
-        teacherImportBtn.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
-            if (!teacherImportData || teacherImportData.length === 0) { showToast('⚠️ No data to import', true); return; }
-
-            const cls = teacherImportClass.value;
-            const subj = teacherImportSubject.value;
-            const term = teacherImportTerm.value;
-            const year = teacherImportYear.value;
-            const tt = teacherImportTestType.value;
-
-            if (!cls || !subj || !term || !year || !tt) { showToast('⚠️ Select all import fields first', true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
-            try {
-                showToast('🔄 Importing...');
-                let imported = 0;
-                for (const rec of teacherImportData) {
-                    const { data: student } = await supabaseClient
-                        .from('students').select('id').eq('student_number', rec.student_number).maybeSingle();
-                    if (!student) continue;
-
-                    const { data: existing } = await supabaseClient
-                        .from('results').select('id')
-                        .eq('student_id', student.id).eq('subject', subj)
-                        .eq('term', term).eq('year', year).eq('test_type', tt).maybeSingle();
-
-                    if (existing) {
-                        await supabaseClient.from('results').update({ score: rec.score }).eq('id', existing.id);
-                    } else {
-                        await supabaseClient.from('results').insert({
-                            student_id: student.id, subject: subj, term, year, test_type: tt, score: rec.score, comment: ''
-                        });
-                    }
-                    imported++;
-                }
-                showToast(`✅ Imported ${imported} result(s)`);
-                teacherImportClearBtn.click();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
-        });
-
-        /* ===== BULK REGISTER STUDENTS ===== */
-        bulkImportArea.addEventListener('click', () => bulkFileInput.click());
-        bulkFileInput.addEventListener('change', function() {
-            if (this.files && this.files[0]) handleBulkFile(this.files[0]);
-        });
-        ['dragover','dragenter'].forEach(evt => bulkImportArea.addEventListener(evt, e => { e.preventDefault(); bulkImportArea.classList.add('dragover'); }));
-        ['dragleave','drop'].forEach(evt => bulkImportArea.addEventListener(evt, e => { e.preventDefault(); bulkImportArea.classList.remove('dragover'); }));
-        bulkImportArea.addEventListener('drop', function(e) {
-            if (e.dataTransfer.files && e.dataTransfer.files[0]) handleBulkFile(e.dataTransfer.files[0]);
-        });
-
-        function handleBulkFile(file) {
-            if (!file.name.match(/\.(xlsx|xls)$/i)) { showToast('❌ Please upload .xlsx or .xls file', true); return; }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const wb = XLSX.read(data, { type: 'array' });
-                    const ws = wb.Sheets[wb.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(ws, { header: 1 });
-                    if (!json || json.length < 2) { showToast('❌ File is empty or missing data', true); return; }
-
-                    const header = json[0].map(h => String(h || '').trim().toLowerCase());
-                    const numIdx = header.findIndex(h => h.includes('number') || h.includes('student'));
-                    const nameIdx = header.findIndex(h => h.includes('name'));
-                    const classIdx = header.findIndex(h => h.includes('class'));
-
-                    if (numIdx === -1 || nameIdx === -1) {
-                        showToast('❌ File must have "Student Number" and "Name" columns', true);
-                        return;
-                    }
-
-                    const records = [];
-                    for (let i = 1; i < json.length; i++) {
-                        const row = json[i];
-                        if (!row || !row[numIdx] || !row[nameIdx]) continue;
-                        records.push({
-                            student_number: String(row[numIdx]).trim(),
-                            name: String(row[nameIdx]).trim(),
-                            class: classIdx !== -1 && row[classIdx] ? String(row[classIdx]).trim() : null
-                        });
-                    }
-
-                    if (records.length === 0) { showToast('❌ No valid records found', true); return; }
-
-                    bulkData = records;
-                    let html = '<table><thead><tr><th>#</th><th>Student Number</th><th>Name</th><th>Class</th></tr></thead><tbody>';
-                    records.forEach((r, i) => {
-                        html += `<tr><td>${i+1}</td><td>${escapeHtml(r.student_number)}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.class || '-')}</td></tr>`;
-                    });
-                    html += '</tbody></table>';
-                    bulkImportPreview.innerHTML = html;
-                    bulkImportPreview.style.display = 'block';
-                    bulkConfirmImportBtn.style.display = 'inline-flex';
-                    bulkClearPreviewBtn.style.display = 'inline-flex';
-                    bulkImportStatus.textContent = `✅ ${records.length} students ready to register`;
-                } catch (err) {
-                    showToast('❌ Failed to parse file: ' + err.message, true);
-                    console.error(err);
-                }
-            };
-            reader.readAsArrayBuffer(file);
-        }
-
-        bulkClearPreviewBtn.addEventListener('click', function() {
-            bulkData = null;
-            bulkImportPreview.innerHTML = '';
-            bulkImportPreview.style.display = 'none';
-            bulkConfirmImportBtn.style.display = 'none';
-            bulkClearPreviewBtn.style.display = 'none';
-            bulkImportStatus.textContent = '';
-            bulkFileInput.value = '';
-        });
-
-        bulkRegisterTemplateBtn.addEventListener('click', function() {
-            const wsData = [['Student Number', 'Name', 'Class']];
-            wsData.push(['2025-001', 'John Banda', 'Form 1 A']);
-            const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet(wsData);
-            XLSX.utils.book_append_sheet(wb, ws, 'Students');
-            XLSX.writeFile(wb, 'student_register_template.xlsx');
-            showToast('✅ Template downloaded');
-        });
-
-        bulkRegisterBtn.addEventListener('click', function() {
-            bulkFileInput.click();
-        });
-
-        bulkConfirmImportBtn.addEventListener('click', async function() {
-            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin login required', true); return; }
-            if (!bulkData || bulkData.length === 0) { showToast('⚠️ No data to register', true); return; }
-            const defaultClass = bulkClassSelect.value;
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-
-            try {
-                let added = 0;
-                for (const rec of bulkData) {
-                    const cls = rec.class || defaultClass;
-                    if (!cls) continue;
-                    const { error } = await supabaseClient.from('students').insert({
-                        student_number: rec.student_number,
-                        name: rec.name,
-                        class: String(cls)
-                    });
-                    if (!error) added++;
-                }
-                showToast(`✅ Registered ${added} student(s)`);
-                bulkClearPreviewBtn.click();
-                loadStudents(); loadAdminStats(); loadClasses();
-            } catch (err) { showToast('❌ Error: ' + err.message, true); console.error(err); }
-        });
-
-        /* ===== INIT ===== */
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const tab = this.dataset.tab;
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-                const sec = document.getElementById(tab + 'Section');
-                if (sec) sec.classList.add('active');
-                try { localStorage.setItem(TAB_KEY, tab); } catch (e) {}
-            });
+            } catch (e) { showToast('❌ ' + e.message, true); }
         });
 
         initSupabase();
     })();
     </script>
-<!-- ===== ASSIGNMENTS: paste just before </body> ===== -->
-<script>
-/* Assignments add-on for the Student Result System. Load AFTER the main script. */
-(function () {
-  'use strict';
-  const URL_ = 'https://injvpbahfqltozrsqcmc.supabase.co';
-  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanZwYmFoZnFsdG96cnNxY21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MDM0MzIsImV4cCI6MjEwMzQ3OTQzMn0.JoGibO2fqrw7sbmBbQ55EUKONQl94cqPTmkqxNoiXXk';
-  const db = window.supabase.createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
-  const MAX = 50 * 1024 * 1024;
-  const $ = id => document.getElementById(id);
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  const today = () => new Date().toLocaleDateString('en-CA');
-
-  $('tabNav').insertAdjacentHTML('beforeend', '<button class="tab-btn" id="asgTab"><i class="fas fa-book-open"></i> Assignments</button>');
-  document.querySelector('.footer-note').insertAdjacentHTML('beforebegin', '<div class="section" id="asgSection"></div>');
-  document.head.insertAdjacentHTML('beforeend', '<style>@media print{#asgSection{display:none!important}}.asg-q{white-space:pre-wrap;margin:8px 0}#asgSection .field{margin-bottom:12px}#asgSection a{display:block;word-break:break-all}</style>');
-  const box = $('asgSection');
-
-  function user() {
-    try {
-      const s = JSON.parse(localStorage.getItem('iss_session'));
-      return s && Date.now() - s.t < 8 * 3600000 ? s.user : null;
-    } catch (e) { return null; }
-  }
-  function say(msg) {
-    $('toastMsg').textContent = msg;
-    $('globalToast').classList.add('show');
-    setTimeout(() => $('globalToast').classList.remove('show'), 4000);
-  }
-  const ok = r => { if (r.error) throw r.error; return r.data; };
-  const links = files => (files || []).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">📎 ${esc(f.name)}</a>`).join('');
-  const card = (title, body) => `<div class="card"><div class="card-header"><h2>${title}</h2></div>${body}</div>`;
-
-  async function upload(input) {
-    const out = [];
-    for (const f of input.files) {
-      if (f.size > MAX) throw new Error(f.name + ' is larger than 50 MB');
-      const path = Date.now() + '-' + Math.random().toString(36).slice(2) + '/' + f.name.replace(/[^\w.\-]/g, '_');
-      ok(await db.storage.from('assignments').upload(path, f));
-      out.push({ name: f.name, url: db.storage.from('assignments').getPublicUrl(path).data.publicUrl });
-    }
-    return out;
-  }
-
-  async function busy(btn, job) {
-    btn.disabled = true;
-    try { await job(); } catch (e) { say('Not saved: ' + e.message); }
-    btn.disabled = false;
-  }
-
-  async function classList() {
-    return ok(await db.from('classes').select('id, grade, stream, display_name').order('grade'))
-      .map(c => ({ id: String(c.id), name: c.display_name || c.grade + ' ' + c.stream }));
-  }
-
-  async function teacherView(u) {
-    const classes = await classList();
-    const subjects = [...$('teacherSubject').options].filter(o => o.value).map(o => `<option>${esc(o.value)}</option>`).join('');
-    const list = ok(await db.from('assignments').select('*, submissions(*)').eq('teacher_id', String(u.id)).order('created_at', { ascending: false }));
-
-    box.innerHTML = card('New assignment', `
-      <div class="grid-3">
-        <div class="field"><label>Class</label><select id="aClass">${classes.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
-        <div class="field"><label>Subject</label><select id="aSubject">${subjects}</select></div>
-        <div class="field"><label>Due date (optional)</label><input type="date" id="aDue" min="${today()}"></div>
-      </div>
-      <div class="field"><label>Title</label><input id="aTitle"></div>
-      <div class="field"><label>Questions (type here, attach files, or both)</label><textarea id="aText" rows="6"></textarea></div>
-      <div class="field"><label>Files (any type, up to 50 MB each)</label><input type="file" id="aFiles" multiple></div>
-      <button class="btn btn-success" id="aPost">Post assignment</button>`) +
-      (list.length ? list.map(a => card(esc(a.title), `
-        <p>${esc(classes.find(c => c.id === a.class_id)?.name || a.class_id)}, ${esc(a.subject)}${a.due_date ? ', due ' + esc(a.due_date) : ''}</p>
-        <div class="asg-q">${esc(a.questions)}</div>${links(a.files)}
-        <details><summary>Answers received: ${a.submissions.length}</summary>
-        ${a.submissions.map(s => `<div class="result-card" data-sub="${s.id}"><strong>${esc(s.student_name)}</strong> (${esc(s.student_id)})
-          <div class="asg-q">${esc(s.answer)}</div>${links(s.files)}
-          <div class="field"><label>Mark</label><input class="mk" value="${esc(s.mark)}"></div>
-          <div class="field"><label>Feedback</label><textarea class="fb">${esc(s.feedback)}</textarea></div>
-          <button class="btn btn-sm save-mark">Save mark</button></div>`).join('')}
-        </details>
-        <button class="btn btn-sm btn-danger del" data-id="${a.id}">Delete assignment</button>`)).join('')
-        : card('Your assignments', '<p>Nothing posted yet. Use the form above.</p>'));
-
-    $('aPost').onclick = e => busy(e.target, async () => {
-      const title = $('aTitle').value.trim(), questions = $('aText').value.trim();
-      if (!$('aClass').value || !title || (!questions && !$('aFiles').files.length)) return say('Add a class, a title and the questions');
-      const files = await upload($('aFiles'));
-      ok(await db.from('assignments').insert({ teacher_id: String(u.id), class_id: $('aClass').value, subject: $('aSubject').value, title, questions, files, due_date: $('aDue').value || null }));
-      say('Assignment posted'); render(true);
-    });
-    box.querySelectorAll('.save-mark').forEach(b => b.onclick = () => busy(b, async () => {
-      const d = b.closest('[data-sub]');
-      ok(await db.from('submissions').update({ mark: d.querySelector('.mk').value, feedback: d.querySelector('.fb').value }).eq('id', d.dataset.sub));
-      say('Mark saved');
-    }));
-    box.querySelectorAll('.del').forEach(b => b.onclick = () => {
-      if (!confirm('Delete this assignment and all its answers?')) return;
-      busy(b, async () => { ok(await db.from('assignments').delete().eq('id', b.dataset.id)); render(true); });
-    });
-  }
-
-  async function studentView(u) {
-    const st = ok(await db.from('students').select('name, class, student_number').eq('student_number', u.id).maybeSingle());
-    if (!st) { box.innerHTML = card('Assignments', '<p>Student number not found. Sign out and enter it exactly as registered.</p>'); return; }
-    const cls = (await classList()).find(c => c.id === String(st.class) || c.name === st.class);
-    const ids = [String(st.class), cls?.id, cls?.name].filter(Boolean);
-    const list = ok(await db.from('assignments').select('*').in('class_id', ids).order('created_at', { ascending: false }));
-    const mine = ok(await db.from('submissions').select('*').eq('student_id', st.student_number));
-
-    box.innerHTML = list.length ? list.map(a => {
-      const s = mine.find(x => x.assignment_id === a.id);
-      const marked = s && (s.mark || s.feedback);
-      const closed = a.due_date && a.due_date < today();
-      return card(esc(a.title), `
-        <p>${esc(a.subject)}${a.due_date ? ', due ' + esc(a.due_date) : ''}</p>
-        <div class="asg-q">${esc(a.questions)}</div>${links(a.files)}
-        ${s ? `<p><span class="badge badge-success">Answer sent</span></p>${links(s.files)}` : ''}
-        ${marked ? `<p><strong>Mark:</strong> ${esc(s.mark)}</p><div class="asg-q">${esc(s.feedback)}</div><div class="asg-q">Your answer: ${esc(s.answer)}</div>`
-          : closed ? '<p><span class="badge badge-danger">Closed</span></p>'
-          : `<div data-a="${a.id}">
-            <div class="field"><label>Type your answer</label><textarea class="ans" rows="5">${esc(s?.answer)}</textarea></div>
-            <div class="field"><label>Or attach photos, documents, audio or video</label><input type="file" class="fl" multiple></div>
-            <button class="btn send">${s ? 'Replace answer' : 'Send answer'}</button></div>`}`);
-    }).join('') : card('Assignments', '<p>No assignments for your class yet.</p>');
-
-    box.querySelectorAll('.send').forEach(b => b.onclick = () => busy(b, async () => {
-      const d = b.closest('[data-a]'), answer = d.querySelector('.ans').value.trim(), input = d.querySelector('.fl');
-      const old = mine.find(x => x.assignment_id === Number(d.dataset.a));
-      if (!answer && !input.files.length && !old?.files?.length) return say('Type an answer or attach a file');
-      const row = { assignment_id: Number(d.dataset.a), student_id: st.student_number, student_name: st.name, answer, submitted_at: new Date().toISOString() };
-      if (input.files.length) row.files = await upload(input);
-      ok(await db.from('submissions').upsert(row, { onConflict: 'assignment_id,student_id' }));
-      say('Answer sent'); render(true);
-    }));
-  }
-
-  let shown = '';
-  async function render(force) {
-    if (!box.classList.contains('active')) return;
-    const u = user(), key = JSON.stringify(u);
-    if (!force && key === shown) return;
-    shown = key;
-    try {
-      if (u?.role === 'teacher') await teacherView(u);
-      else if (u?.role === 'student') await studentView(u);
-      else {
-        box.innerHTML = card('Assignments', '<p>Sign in as a student or teacher to see assignments.</p><button class="btn" id="aLogin">Sign in</button>');
-        $('aLogin').onclick = () => window.openLoginModal();
-      }
-    } catch (e) {
-      box.innerHTML = card('Assignments', `<p>Could not load: ${esc(e.message)}. Check your connection and that the setup SQL has been run.</p>`);
-    }
-  }
-
-  $('asgTab').onclick = () => {
-    document.querySelectorAll('.tab-btn, .section').forEach(el => el.classList.remove('active'));
-    $('asgTab').classList.add('active');
-    box.classList.add('active');
-    render(true);
-  };
-  setInterval(() => render(false), 1500); // picks up sign in / sign out
-})();
-</script>
-#to send sms 
-    <!-- ===== RESULT SMS ===== -->
-<script>
-(function () {
-  'use strict';
-  const FN = 'https://injvpbahfqltozrsqcmc.supabase.co/functions/v1/send-result-sms';
-  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanZwYmFoZnFsdG96cnNxY21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MDM0MzIsImV4cCI6MjEwMzQ3OTQzMn0.JoGibO2fqrw7sbmBbQ55EUKONQl94cqPTmkqxNoiXXk';
-  const $ = id => document.getElementById(id);
-  const field = (label, control) => `<div class="field"><label>${label}</label>${control}</div>`;
-
-  $('adminContent').insertAdjacentHTML('beforeend', `<div class="card no-print">
-    <div class="card-header"><h2><i class="fas fa-comment-sms"></i> Send results by SMS</h2></div>
-    <div class="grid-3">
-      ${field('Class', '<select id="smsClass"></select>')}
-      ${field('Term', '<select id="smsTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select>')}
-      ${field('Year', `<input id="smsYear" type="number" value="${new Date().getFullYear()}">`)}
-      ${field('Test', '<select id="smsTest"><option value="test_1">Test 1</option><option value="mid_test">Mid Test</option><option value="end_term_test">End of Term Test</option></select>')}
-      ${field('SMS PIN', '<input id="smsPin" type="password" autocomplete="off">')}
-    </div>
-    <div style="margin:12px 0">${field('Phone numbers (Excel with columns: Student Number, Phone)', '<input id="smsFile" type="file" accept=".xlsx,.xls,.csv">')}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-outline" id="smsSave">Save phone numbers</button>
-      <button class="btn btn-primary" id="smsPreview">Preview messages</button>
-      <button class="btn btn-success" id="smsSend" disabled><i class="fas fa-paper-plane"></i> Send SMS</button>
-    </div>
-    <div id="smsOut" role="status" style="white-space:pre-wrap;margin-top:12px;font-size:13px"></div>
-  </div>`);
-
-  const source = $('bulkClassSelect');
-  const copy = () => { $('smsClass').innerHTML = source.innerHTML; };
-  copy();
-  new MutationObserver(copy).observe(source, { childList: true });
-
-  let checked = '';
-  const selection = () => {
-    const o = $('smsClass').selectedOptions[0];
-    return { classes: o && o.value ? [o.value, o.textContent] : [], term: $('smsTerm').value, year: $('smsYear').value, testType: $('smsTest').value };
-  };
-  async function call(body) {
-    const res = await fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, pin: $('smsPin').value }) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || data.message || 'Request failed');
-    return data;
-  }
-  function run(id, job) {
-    $(id).onclick = async () => {
-      $(id).disabled = true;
-      $('smsOut').textContent = 'Working…';
-      try { await job(); } catch (e) { $('smsOut').textContent = 'Error: ' + e.message; }
-      $(id).disabled = id === 'smsSend' && !checked;
-    };
-  }
-  const counts = d => `${d.ready} to send (${d.parts} SMS units)\nNo phone number: ${d.noPhone}\nNo results: ${d.noResults}\nAlready sent: ${d.duplicates}`;
-
-  run('smsSave', async () => {
-    const file = $('smsFile').files[0];
-    if (!file) throw new Error('Choose the phone number file first');
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', raw: true });
-    const contacts = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]).map(row => {
-      const find = word => String(row[Object.keys(row).find(k => k.toLowerCase().includes(word))] ?? '').trim();
-      return { number: find('student'), phone: find('phone') };
-    }).filter(c => c.number && c.phone);
-    if (!contacts.length) throw new Error('No rows found. Check the column headings');
-    const d = await call({ action: 'contacts', contacts });
-    $('smsOut').textContent = `Saved ${d.saved} phone number(s).` + (d.rejected.length ? `\nCheck these student numbers: ${d.rejected.join(', ')}` : '');
-  });
-  run('smsPreview', async () => {
-    checked = '';
-    $('smsSend').disabled = true;
-    const chosen = selection(), d = await call({ action: 'preview', ...chosen });
-    checked = d.ready ? JSON.stringify(chosen) : '';
-    $('smsSend').disabled = !checked;
-    $('smsOut').textContent = counts(d) + '\n\n' + d.sample.join('\n\n');
-  });
-  run('smsSend', async () => {
-    if (checked !== JSON.stringify(selection())) { checked = ''; throw new Error('Selection changed. Preview again'); }
-    if (!confirm('Send these results by SMS now?')) { $('smsOut').textContent = 'Not sent.'; return; }
-    const d = await call({ action: 'send', ...selection() });
-    checked = '';
-    $('smsOut').textContent = `Accepted for sending: ${d.delivered}\nFailed: ${d.failed.length}` + (d.failed.length ? '\n' + d.failed.join('\n') : '') + (d.remaining ? `\n${d.remaining} still waiting. Preview and send again.` : '');
-  });
-})();
-</script>
-
-    
 </body>
 </html>
