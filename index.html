@@ -2409,5 +2409,90 @@
   setInterval(() => render(false), 1500); // picks up sign in / sign out
 })();
 </script>
+#to send sms 
+    <!-- ===== RESULT SMS ===== -->
+<script>
+(function () {
+  'use strict';
+  const FN = 'https://injvpbahfqltozrsqcmc.supabase.co/functions/v1/send-result-sms';
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanZwYmFoZnFsdG96cnNxY21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MDM0MzIsImV4cCI6MjEwMzQ3OTQzMn0.JoGibO2fqrw7sbmBbQ55EUKONQl94cqPTmkqxNoiXXk';
+  const $ = id => document.getElementById(id);
+  const field = (label, control) => `<div class="field"><label>${label}</label>${control}</div>`;
+
+  $('adminContent').insertAdjacentHTML('beforeend', `<div class="card no-print">
+    <div class="card-header"><h2><i class="fas fa-comment-sms"></i> Send results by SMS</h2></div>
+    <div class="grid-3">
+      ${field('Class', '<select id="smsClass"></select>')}
+      ${field('Term', '<select id="smsTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select>')}
+      ${field('Year', `<input id="smsYear" type="number" value="${new Date().getFullYear()}">`)}
+      ${field('Test', '<select id="smsTest"><option value="test_1">Test 1</option><option value="mid_test">Mid Test</option><option value="end_term_test">End of Term Test</option></select>')}
+      ${field('SMS PIN', '<input id="smsPin" type="password" autocomplete="off">')}
+    </div>
+    <div style="margin:12px 0">${field('Phone numbers (Excel with columns: Student Number, Phone)', '<input id="smsFile" type="file" accept=".xlsx,.xls,.csv">')}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-outline" id="smsSave">Save phone numbers</button>
+      <button class="btn btn-primary" id="smsPreview">Preview messages</button>
+      <button class="btn btn-success" id="smsSend" disabled><i class="fas fa-paper-plane"></i> Send SMS</button>
+    </div>
+    <div id="smsOut" role="status" style="white-space:pre-wrap;margin-top:12px;font-size:13px"></div>
+  </div>`);
+
+  const source = $('bulkClassSelect');
+  const copy = () => { $('smsClass').innerHTML = source.innerHTML; };
+  copy();
+  new MutationObserver(copy).observe(source, { childList: true });
+
+  let checked = '';
+  const selection = () => {
+    const o = $('smsClass').selectedOptions[0];
+    return { classes: o && o.value ? [o.value, o.textContent] : [], term: $('smsTerm').value, year: $('smsYear').value, testType: $('smsTest').value };
+  };
+  async function call(body) {
+    const res = await fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, pin: $('smsPin').value }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || data.message || 'Request failed');
+    return data;
+  }
+  function run(id, job) {
+    $(id).onclick = async () => {
+      $(id).disabled = true;
+      $('smsOut').textContent = 'Working…';
+      try { await job(); } catch (e) { $('smsOut').textContent = 'Error: ' + e.message; }
+      $(id).disabled = id === 'smsSend' && !checked;
+    };
+  }
+  const counts = d => `${d.ready} to send (${d.parts} SMS units)\nNo phone number: ${d.noPhone}\nNo results: ${d.noResults}\nAlready sent: ${d.duplicates}`;
+
+  run('smsSave', async () => {
+    const file = $('smsFile').files[0];
+    if (!file) throw new Error('Choose the phone number file first');
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', raw: true });
+    const contacts = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]).map(row => {
+      const find = word => String(row[Object.keys(row).find(k => k.toLowerCase().includes(word))] ?? '').trim();
+      return { number: find('student'), phone: find('phone') };
+    }).filter(c => c.number && c.phone);
+    if (!contacts.length) throw new Error('No rows found. Check the column headings');
+    const d = await call({ action: 'contacts', contacts });
+    $('smsOut').textContent = `Saved ${d.saved} phone number(s).` + (d.rejected.length ? `\nCheck these student numbers: ${d.rejected.join(', ')}` : '');
+  });
+  run('smsPreview', async () => {
+    checked = '';
+    $('smsSend').disabled = true;
+    const chosen = selection(), d = await call({ action: 'preview', ...chosen });
+    checked = d.ready ? JSON.stringify(chosen) : '';
+    $('smsSend').disabled = !checked;
+    $('smsOut').textContent = counts(d) + '\n\n' + d.sample.join('\n\n');
+  });
+  run('smsSend', async () => {
+    if (checked !== JSON.stringify(selection())) { checked = ''; throw new Error('Selection changed. Preview again'); }
+    if (!confirm('Send these results by SMS now?')) { $('smsOut').textContent = 'Not sent.'; return; }
+    const d = await call({ action: 'send', ...selection() });
+    checked = '';
+    $('smsOut').textContent = `Accepted for sending: ${d.delivered}\nFailed: ${d.failed.length}` + (d.failed.length ? '\n' + d.failed.join('\n') : '') + (d.remaining ? `\n${d.remaining} still waiting. Preview and send again.` : '');
+  });
+})();
+</script>
+
+    
 </body>
 </html>
