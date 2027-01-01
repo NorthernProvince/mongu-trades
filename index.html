@@ -602,28 +602,27 @@
                     <button type="button" class="btn btn-success btn-block" id="addTeacherBtn" style="margin-top:12px">Add Teacher</button>
                 </div>
 
-                <!-- ADMIN SMS PANEL -->
+                <!-- ADMIN SMS PANEL (ALL SUBJECTS COMBINED AT ONCE) -->
                 <div class="card" style="border-top-color: var(--gold)">
                     <div class="card-header">
                         <h2><i class="fas fa-sms"></i> Send Results SMS (Admin Only)</h2>
-                        <span class="subtitle">Yoola SMS</span>
+                        <span class="subtitle">All subjects combined per student · Yoola SMS</span>
                     </div>
                     <div class="grid-3">
                         <div class="field"><label>Class</label><select id="adminSmsClass"><option value="">Select Class</option></select></div>
-                        <div class="field"><label>Subject</label><select id="adminSmsSubject"><option value="">Select Subject</option><option>English</option><option>Mathematics</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>History</option><option>Geography</option><option>Civic Education</option><option>Zambian Languages</option><option>Religious Education</option><option>Commerce</option><option>Principles of Accounts</option><option>Agricultural Science</option><option>ICT</option><option>Home Economics</option><option>Food and Nutrition</option><option>Computer Studies</option><option>Fashion and Fabrics</option><option>French</option><option>Home Management</option><option>Literature in English</option><option>Literature in Icibemba</option><option>Music Arts</option><option>Travel and Tourism</option></select></div>
                         <div class="field"><label>Term</label><select id="adminSmsTerm"><option value="">Select</option><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div>
+                        <div class="field"><label>Year</label><select id="adminSmsYear"><option value="">Select</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option></select></div>
                     </div>
                     <div class="grid-3" style="margin-top:12px">
-                        <div class="field"><label>Year</label><select id="adminSmsYear"><option value="">Select</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option></select></div>
                         <div class="field"><label>Test Type</label><select id="adminSmsTestType"><option value="">Select</option><option value="test_1">Test 1</option><option value="mid_test">Mid Test</option><option value="end_term_test">End of Term Test</option></select></div>
                         <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-primary" id="adminLoadStudentsForSmsBtn"><i class="fas fa-users"></i> Load Students</button></div>
                     </div>
                     <div id="adminSmsPreview" style="margin-top:14px"></div>
                     <div style="margin-top:12px">
                         <button type="button" class="btn btn-warning btn-block" id="adminSendSmsBtn" disabled>
-                            <i class="fas fa-paper-plane"></i> Send SMS via Yoola
+                            <i class="fas fa-paper-plane"></i> Send Combined Results SMS via Yoola
                         </button>
-                        <p id="adminSmsHint" style="font-size:12px;color:var(--ink-faint);margin-top:6px">Select filters then click Load Students.</p>
+                        <p id="adminSmsHint" style="font-size:12px;color:var(--ink-faint);margin-top:6px">Select class, term, year & test type, then click Load Students.</p>
                     </div>
                 </div>
 
@@ -652,7 +651,7 @@
         };
 
         const SUPABASE_URL = 'https://injvpbahfqltozrsqcmc.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanZwYmFoZnFsdG96cnNxY21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MDM0MzIsImV4cCI6MjEwMzQ3OTQzMn0.JoGibO2fqrw7sbmBbQ55EUKONQl94cqPTmkqxNoiXXk'; 
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanZwYmFoZnFsdG96cnNxY21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MDM0MzIsImV4cCI6MjEwMzQ3OTQzMn0.JoGibO2fqrw7sbmBbQ55EUKONQl94cqPTmkqxNoiXXk';
 
         const YOOLA_API_KEY = 'YOUR_YOOLA_API_KEY';
         const YOOLA_SEND_URL = 'https://yoolasms.com/api/v1/send';
@@ -1191,27 +1190,42 @@
             showToast(`Saved ${saved}${fail ? ' · Failed ' + fail : ''}`);
         });
 
-        // ===== ADMIN SMS =====
-        function buildMsg(s, sub, t, y, tt) {
+        // ===== ADMIN SMS (COMBINED ALL SUBJECTS PER STUDENT) =====
+        function buildCombinedMsg(studentName, subjectScores, t, y, tt, overallAvg, overallGrade) {
             const lbl = tt === 'test_1' ? 'Test 1' : tt === 'mid_test' ? 'Mid Term' : tt === 'end_term_test' ? 'End Term' : 'Test';
-            return `Mongu Trades Secondary School: ${s.name} scored ${s.score}% (${s.grade}) in ${sub} — ${lbl}, Term ${t} ${y}.`;
+            const parts = Object.keys(subjectScores)
+                .sort()
+                .map(sub => `${sub}: ${subjectScores[sub]}%`);
+            return `Mongu Trades Secondary School (${lbl} - Term ${t} ${y}): ${studentName} — ${parts.join(', ')}. Overall: ${overallAvg}% (${overallGrade}).`;
         }
 
         document.getElementById('adminLoadStudentsForSmsBtn').addEventListener('click', async () => {
             if (!currentUser || currentUser.role !== 'admin') { showToast('Admin only', true); return; }
+
             const cid = document.getElementById('adminSmsClass').value;
-            const sub = document.getElementById('adminSmsSubject').value;
             const t = document.getElementById('adminSmsTerm').value;
             const y = document.getElementById('adminSmsYear').value;
             const tt = document.getElementById('adminSmsTestType').value;
             const hint = document.getElementById('adminSmsHint');
             const btn = document.getElementById('adminSendSmsBtn');
-            if (!cid || !sub || !t || !y || !tt) { hint.textContent = 'Select all filters.'; btn.disabled = true; return; }
+
+            if (!cid || !t || !y || !tt) {
+                hint.textContent = 'Select class, term, year & test type.';
+                btn.disabled = true;
+                return;
+            }
+
             const cands = [String(cid)];
             if (CLASS_CACHE[String(cid)]) cands.push(CLASS_CACHE[String(cid)]);
-            const { data: students, error } = await supabaseClient.from('students')
-                .select('id,name,student_number,class,guardian_phone').in('class', cands).order('name');
+
+            const { data: students, error } = await supabaseClient
+                .from('students')
+                .select('id,name,student_number,class,guardian_phone')
+                .in('class', cands)
+                .order('name');
+
             if (error) { showToast(error.message, true); return; }
+
             const prev = document.getElementById('adminSmsPreview');
             if (!students || !students.length) {
                 prev.innerHTML = '<p style="color:var(--ink-faint)">No students found in this class.</p>';
@@ -1219,45 +1233,76 @@
                 hint.textContent = 'No students.';
                 return;
             }
+
             const ids = students.map(s => s.id);
-            const { data: results } = await supabaseClient.from('results')
-                .select('student_id,score').in('student_id', ids).eq('subject', sub).eq('term', t).eq('year', y).eq('test_type', tt);
-            const rm = {};
-            (results || []).forEach(r => rm[r.student_id] = r);
+            const { data: results } = await supabaseClient
+                .from('results')
+                .select('student_id,subject,score')
+                .in('student_id', ids)
+                .eq('term', t)
+                .eq('year', y)
+                .eq('test_type', tt);
+
+            const byStudent = {};
+            (results || []).forEach(r => {
+                if (r.score == null) return;
+                if (!byStudent[r.student_id]) byStudent[r.student_id] = {};
+                byStudent[r.student_id][r.subject] = r.score;
+            });
 
             adminSmsStudents = students.map(s => {
-                const r = rm[s.id];
-                const sc = r ? r.score : null;
+                const subjMap = byStudent[s.id] || {};
+                const vals = Object.values(subjMap);
+                const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
                 return {
-                    student_id: s.id, name: s.name, student_number: s.student_number,
-                    phone: s.guardian_phone || '', score: sc,
-                    grade: sc != null ? getGrade(parseInt(sc)) : '-'
+                    student_id: s.id,
+                    name: s.name,
+                    student_number: s.student_number,
+                    phone: s.guardian_phone || '',
+                    subjectScores: subjMap,
+                    score: avg,
+                    grade: avg != null ? getGrade(avg) : '-'
                 };
             });
 
-            const elig = adminSmsStudents.filter(s => s.phone && s.score != null);
-            let html = '<div class="table-wrapper"><table><thead><tr><th>#</th><th>Name</th><th>Number</th><th>Phone</th><th>Score</th><th>Grade</th></tr></thead><tbody>';
+            const elig = adminSmsStudents.filter(s => s.phone && Object.keys(s.subjectScores).length > 0);
+
+            let html = '<div class="table-wrapper"><table><thead><tr><th>#</th><th>Name</th><th>Number</th><th>Phone</th><th>Subjects & Scores</th><th>Avg</th><th>Grade</th></tr></thead><tbody>';
             adminSmsStudents.forEach((s, i) => {
-                html += `<tr><td>${i + 1}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.student_number)}</td><td>${s.phone ? escapeHtml(formatPhoneDisplay(s.phone)) : '<span class="badge badge-danger">No Phone</span>'}</td><td>${s.score != null ? s.score : '-'}</td><td>${s.grade}</td></tr>`;
+                const subjText = Object.keys(s.subjectScores).sort().map(sub => `${sub}: ${s.subjectScores[sub]}%`).join(', ') || '-';
+                html += `<tr>
+                    <td>${i + 1}</td>
+                    <td>${escapeHtml(s.name)}</td>
+                    <td>${escapeHtml(s.student_number)}</td>
+                    <td>${s.phone ? escapeHtml(formatPhoneDisplay(s.phone)) : '<span class="badge badge-danger">No Phone</span>'}</td>
+                    <td style="font-size:12px">${escapeHtml(subjText)}</td>
+                    <td>${s.score != null ? s.score + '%' : '-'}</td>
+                    <td>${s.grade}</td>
+                </tr>`;
             });
             html += '</tbody></table></div>';
             prev.innerHTML = html;
 
             btn.disabled = elig.length === 0;
-            btn.innerHTML = elig.length ? `<i class="fas fa-paper-plane"></i> Send SMS to ${elig.length} parent(s)` : '<i class="fas fa-paper-plane"></i> Send SMS via Yoola';
-            hint.textContent = elig.length ? `${elig.length} ready · ${adminSmsStudents.length - elig.length} skipped.` : 'No eligible students (need phone + score).';
+            btn.innerHTML = elig.length
+                ? `<i class="fas fa-paper-plane"></i> Send Combined SMS to ${elig.length} parent(s)`
+                : '<i class="fas fa-paper-plane"></i> Send Combined Results SMS via Yoola';
+            hint.textContent = elig.length
+                ? `${elig.length} ready · ${adminSmsStudents.length - elig.length} skipped (no phone or no results).`
+                : 'No eligible students (need phone + at least one subject score).';
         });
 
         document.getElementById('adminSendSmsBtn').addEventListener('click', async () => {
             if (!currentUser || currentUser.role !== 'admin') { showToast('Admin only', true); return; }
             if (!YOOLA_API_KEY || YOOLA_API_KEY === 'YOUR_YOOLA_API_KEY') { showToast('Set YOOLA_API_KEY first', true); return; }
-            const sub = document.getElementById('adminSmsSubject').value;
+
             const t = document.getElementById('adminSmsTerm').value;
             const y = document.getElementById('adminSmsYear').value;
             const tt = document.getElementById('adminSmsTestType').value;
-            const elig = adminSmsStudents.filter(s => s.phone && s.score != null);
+
+            const elig = adminSmsStudents.filter(s => s.phone && Object.keys(s.subjectScores).length > 0);
             if (!elig.length) { showToast('No eligible students', true); return; }
-            if (!confirm(`Send SMS to ${elig.length} parent(s)?`)) return;
+            if (!confirm(`Send COMBINED results SMS (all subjects in one message) to ${elig.length} parent(s)?`)) return;
 
             const btn = this;
             const orig = btn.innerHTML;
@@ -1267,26 +1312,46 @@
             for (let i = 0; i < elig.length; i++) {
                 const s = elig[i];
                 const phone = normalizeYoolaPhone(s.phone);
-                const msg = buildMsg(s, sub, t, y, tt);
+                const msg = buildCombinedMsg(s.name, s.subjectScores, t, y, tt, s.score, s.grade);
                 let status = 'failed';
+
                 try {
                     const res = await fetch(YOOLA_SEND_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ api_key: YOOLA_API_KEY, phone, message: msg, sender: YOOLA_SENDER })
+                        body: JSON.stringify({
+                            api_key: YOOLA_API_KEY,
+                            phone,
+                            message: msg,
+                            sender: YOOLA_SENDER
+                        })
                     });
                     const d = await res.json().catch(() => ({}));
-                    if (res.ok && (d.status === 'success' || d.success === true || d.code === 200)) { status = 'sent'; sent++; }
-                    else failed++;
-                } catch (e) { failed++; }
+                    if (res.ok && (d.status === 'success' || d.success === true || d.code === 200)) {
+                        status = 'sent';
+                        sent++;
+                    } else {
+                        failed++;
+                    }
+                } catch (e) {
+                    failed++;
+                }
+
                 try {
                     await supabaseClient.from('sms_logs').insert({
-                        student_id: s.student_id, student_name: s.name, phone, subject: sub,
-                        message: msg, status, created_at: new Date().toISOString()
+                        student_id: s.student_id,
+                        student_name: s.name,
+                        phone,
+                        subject: 'COMBINED',
+                        message: msg,
+                        status,
+                        created_at: new Date().toISOString()
                     });
                 } catch (e) {}
+
                 btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sending ${i + 1}/${elig.length}...`;
             }
+
             btn.disabled = false;
             btn.innerHTML = orig;
             showToast(`Sent ${sent} · Failed ${failed}`);
