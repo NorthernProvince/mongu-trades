@@ -227,11 +227,108 @@
             flex-wrap: wrap;
             margin-bottom: 16px;
         }
+
+        /* ===== A4 SINGLE PAGE PRINT STYLING ===== */
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
         @media print {
-            .topbar, .tab-nav, .connection-status, .login-floating-btn, .slip-actions, .card > .card-header, .footer-note { display: none !important; }
-            body { background: #fff; }
-            .shell { padding: 0; max-width: 100%; }
-            .result-slip { box-shadow: none; border: 1px solid #999; }
+            html, body {
+                background: #fff !important;
+                width: 210mm;
+                height: 297mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* Hide everything except the result slip when printing */
+            body * {
+                visibility: hidden;
+            }
+            #resultSlipContainer, #resultSlipContainer * {
+                visibility: visible;
+            }
+            /* Hide the top lookup form, navbar, buttons, footer, etc. */
+            .topbar, .tab-nav, .connection-status, .login-floating-btn,
+            .mary-bg, .login-modal, .toast, .slip-actions,
+            #studentSection > .card,
+            .footer-note {
+                display: none !important;
+            }
+            .shell {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #studentResults {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #resultSlipContainer {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .result-slip {
+                box-shadow: none !important;
+                border: 1px solid #bbb !important;
+                border-radius: 10px !important;
+                margin: 0 !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .slip-banner {
+                padding: 14px 18px !important;
+                gap: 12px !important;
+            }
+            .slip-banner .slip-logo {
+                width: 58px !important;
+                height: 58px !important;
+            }
+            .slip-banner .slip-title h2 {
+                font-size: 18px !important;
+            }
+            .slip-body {
+                padding: 16px !important;
+            }
+            .slip-info-grid {
+                padding: 10px 12px !important;
+                margin-bottom: 12px !important;
+                gap: 10px !important;
+            }
+            .slip-stats {
+                margin-bottom: 14px !important;
+                gap: 10px !important;
+            }
+            .slip-stat {
+                padding: 8px !important;
+            }
+            .slip-stat .num {
+                font-size: 20px !important;
+            }
+            .table-wrapper {
+                overflow: visible !important;
+                border: 1px solid #bbb !important;
+            }
+            .table-wrapper table {
+                min-width: 0 !important;
+                width: 100% !important;
+                font-size: 11.5px !important;
+            }
+            .table-wrapper th, .table-wrapper td {
+                padding: 6px 8px !important;
+            }
+            .slip-footer {
+                margin-top: 12px !important;
+                padding-top: 8px !important;
+                font-size: 10.5px !important;
+            }
         }
     </style>
 </head>
@@ -463,7 +560,7 @@
             </div>
         </div>
 
-        <div style="font-size:11px;color:var(--ink-faint);text-align:center;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="footer-note" style="font-size:11px;color:var(--ink-faint);text-align:center;margin-top:30px;padding-top:16px;border-top:1px solid var(--border)">
             Mongu Trades Secondary School · CJ-DigitalProducts · 2026
         </div>
     </div>
@@ -1156,7 +1253,6 @@
                 return;
             }
 
-            // Fetch student's results
             const { data: results } = await supabaseClient.from('results')
                 .select('*').eq('student_id', student.id).eq('term', t).eq('year', y);
 
@@ -1165,7 +1261,6 @@
                 return;
             }
 
-            // Group by subject
             const bySubj = {};
             results.forEach(r => {
                 if (!bySubj[r.subject]) bySubj[r.subject] = {};
@@ -1173,13 +1268,13 @@
             });
 
             const subjects = Object.keys(bySubj).sort();
-            let totalScore = 0, totalSubjects = 0, allGrades = [];
+            let totalScore = 0, totalSubjects = 0;
 
             const rowsHtml = subjects.map(subj => {
                 const e = bySubj[subj];
                 const vals = [e.test_1?.score, e.mid_test?.score, e.end_term_test?.score].filter(v => v != null);
                 const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
-                if (avg != null) { totalScore += avg; totalSubjects++; allGrades.push(avg); }
+                if (avg != null) { totalScore += avg; totalSubjects++; }
                 const grade = avg != null ? getGrade(avg) : '-';
                 const gClass = avg != null ? getGradeClass(avg) : '';
 
@@ -1196,11 +1291,9 @@
             const overallAvg = totalSubjects ? Math.round(totalScore / totalSubjects) : 0;
             const overallGrade = totalSubjects ? getGrade(overallAvg) : '-';
 
-            // ===== CALCULATE POSITION IN CLASS =====
+            // Position in class
             let position = null;
             let classSize = 0;
-
-            // Build candidate class strings
             const classCandidates = new Set();
             if (student.class) {
                 classCandidates.add(String(student.class));
@@ -1245,7 +1338,6 @@
                 ? `${position}<sup>${getPositionSuffix(position)}</sup> / ${classSize}`
                 : (classSize ? `— / ${classSize}` : 'N/A');
 
-            // ===== BUILD PROFESSIONAL RESULT SLIP =====
             const logoUrl = (SCHOOL_CONFIG['LGSS'] || {}).logo || 'coat-arms.png';
 
             container.innerHTML = `
