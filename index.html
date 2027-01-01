@@ -295,7 +295,6 @@
                             <h2><i class="fas fa-edit"></i> Enter Results</h2>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <button type="button" class="btn btn-sm btn-success" id="saveResultsBtn"><i class="fas fa-save"></i> Save All</button>
-                                <button type="button" class="btn btn-sm btn-primary" id="sendResultsSmsBtn"><i class="fas fa-sms"></i> Send Results SMS</button>
                             </div>
                         </div>
                         <div class="table-wrapper">
@@ -409,6 +408,71 @@
                     <button type="button" class="btn btn-success btn-block" id="addTeacherBtn" style="margin-top:12px;"><i class="fas fa-plus"></i> Add Teacher</button>
                 </div>
 
+                <!-- ===== ADMIN ONLY: SEND RESULTS SMS (YOOLA) ===== -->
+                <div class="card" style="border-top-color: var(--gold);">
+                    <div class="card-header">
+                        <h2><i class="fas fa-sms"></i> Send Results SMS</h2>
+                        <span class="subtitle">Send results to guardian phones via Yoola SMS (Admin only)</span>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label><i class="fas fa-users"></i> Class</label>
+                            <select id="adminSmsClass"><option value="">Select Class</option></select>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-book"></i> Subject</label>
+                            <select id="adminSmsSubject">
+                                <option value="">Select Subject</option>
+                                <option value="English">English</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Physics">Physics</option>
+                                <option value="History">History</option>
+                                <option value="Geography">Geography</option>
+                                <option value="Civic Education">Civic Education</option>
+                                <option value="Zambian Languages">Zambian Languages</option>
+                                <option value="Religious Education">Religious Education</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Principles of Accounts">Principles of Accounts</option>
+                                <option value="Agricultural Science">Agricultural Science</option>
+                                <option value="ICT">ICT</option>
+                                <option value="Home Economics">Home Economics</option>
+                                <option value="Food and Nutrition">Food and Nutrition</option>
+                                <option value="Computer Studies">Computer Studies</option>
+                                <option value="Fashion and Fabrics">Fashion and Fabrics</option>
+                                <option value="French">French</option>
+                                <option value="Home Management">Home Management</option>
+                                <option value="Literature in English">Literature in English</option>
+                                <option value="Literature in Icibemba">Literature in Icibemba</option>
+                                <option value="Music Arts">Music Arts</option>
+                                <option value="Travel and Tourism">Travel and Tourism</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-calendar-alt"></i> Term</label>
+                            <select id="adminSmsTerm"><option value="">Select</option><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select>
+                        </div>
+                    </div>
+                    <div class="grid-3" style="margin-top:12px;">
+                        <div class="field">
+                            <label><i class="fas fa-calendar-year"></i> Year</label>
+                            <select id="adminSmsYear"><option value="">Select</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2039">2039</option></select>
+                        </div>
+                        <div class="field">
+                            <label><i class="fas fa-tag"></i> Test Type</label>
+                            <select id="adminSmsTestType"><option value="">Select</option><option value="test_1">Test 1</option><option value="mid_test">Mid Test</option><option value="end_term_test">End of Term Test</option></select>
+                        </div>
+                        <div class="field" style="justify-content:flex-end;">
+                            <button type="button" class="btn btn-primary" id="adminLoadStudentsForSmsBtn"><i class="fas fa-users"></i> Load Students</button>
+                        </div>
+                    </div>
+                    <div id="adminSmsPreview" style="margin-top:16px;"></div>
+                    <button type="button" class="btn btn-warning btn-block" id="adminSendSmsBtn" style="margin-top:12px; display:none;">
+                        <i class="fas fa-paper-plane"></i> Send SMS via Yoola
+                    </button>
+                </div>
+
                 <div class="card" style="border-top-color: var(--marian-blue);">
                     <div class="card-header">
                         <h2><i class="fas fa-sms"></i> SMS Log</h2>
@@ -452,6 +516,11 @@
         const SUPABASE_URL = 'https://injvpbahfqltozrsqcmc.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanZwYmFoZnFsdG96cnNxY21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MDM0MzIsImV4cCI6MjEwMzQ3OTQzMn0.JoGibO2fqrw7sbmBbQ55EUKONQl94cqPTmkqxNoiXXk';
 
+        // ===== YOOLA SMS CONFIG (ADMIN ONLY) =====
+        const YOOLA_API_KEY = 'YOUR_YOOLA_API_KEY'; // Replace with your real Yoola API key
+        const YOOLA_SEND_URL = 'https://yoolasms.com/api/v1/send';
+        const YOOLA_SENDER = 'YoolaSMS';
+
         const CLASS_DEFINITIONS = [
             { id: 'Form1_A', display: 'Form 1 A' }, { id: 'Form1_B', display: 'Form 1 B' }, { id: 'Form1_C', display: 'Form 1 C' }, { id: 'Form1_D', display: 'Form 1 D' },
             { id: 'Form2_A', display: 'Form 2 A' }, { id: 'Form2_B', display: 'Form 2 B' }, { id: 'Form2_C', display: 'Form 2 C' }, { id: 'Form2_D', display: 'Form 2 D' },
@@ -470,6 +539,7 @@
         let CLASS_LIST = [];
         let phoneCache = {};
         let bulkData = null;
+        let adminSmsStudents = [];
 
         const SESSION_KEY = 'iss_session';
         const TAB_KEY = 'iss_tab';
@@ -514,7 +584,6 @@
         const resultsEntry = document.getElementById('resultsEntry');
         const resultsTableBody = document.getElementById('resultsTableBody');
         const saveResultsBtn = document.getElementById('saveResultsBtn');
-        const sendResultsSmsBtn = document.getElementById('sendResultsSmsBtn');
         const teacherLocked = document.getElementById('teacherLocked');
         const teacherContent = document.getElementById('teacherContent');
         const teacherNameDisplay = document.getElementById('teacherNameDisplay');
@@ -791,6 +860,7 @@
                 loadAdminStats();
                 populateAdminDropdowns();
                 populateBulkClassDropdown();
+                populateAdminSmsClassDropdown();
                 loadAssignments();
                 loadStudents();
                 loadSmsLog();
@@ -851,6 +921,7 @@
 
         function populateClassDropdowns() { fillClassDropdown(teacherClass, 'Select Class'); fillClassDropdown(adminStudentClass2, 'Select Class'); }
         function populateBulkClassDropdown() { fillClassDropdown(bulkClassSelect, 'Select Class'); }
+        function populateAdminSmsClassDropdown() { fillClassDropdown(document.getElementById('adminSmsClass'), 'Select Class'); }
 
         function populateAdminDropdowns() {
             fillClassDropdown(assignClassSelect2, 'Select Class');
@@ -929,6 +1000,7 @@
             loadAdminStats();
             populateClassDropdowns();
             populateBulkClassDropdown();
+            populateAdminSmsClassDropdown();
             populateAdminDropdowns();
             loadAssignments();
             loadStudents();
@@ -1174,7 +1246,7 @@
             loadAdminStats(); populateAdminDropdowns();
         });
 
-        // ===== TEACHER LOAD & RESULTS =====
+        // ===== TEACHER LOAD & RESULTS (NO SMS) =====
         loadStudentsBtn.addEventListener('click', async function() {
             if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
             const classIdValue = teacherClass.value, subject = teacherSubject.value, term = teacherTerm.value, year = teacherYear.value, testType = teacherTestType.value;
@@ -1256,75 +1328,189 @@
             return raw;
         }
 
+        function normalizeYoolaPhone(raw) {
+            let d = String(raw || '').replace(/\D/g, '');
+            if (d.length === 10 && d.startsWith('0')) d = '260' + d.slice(1);
+            else if (d.length === 9) d = '260' + d;
+            return d;
+        }
+
         function buildSmsMessage({ name, subject, score, grade, term, year, testType }) {
             const testLabel = testType === 'test_1' ? 'Test 1' : testType === 'mid_test' ? 'Mid Term' : testType === 'end_term_test' ? 'End Term' : 'Test';
             const school = getCurrentSchool().name.replace(/\s+/g, ' ').trim();
             return `${school}: ${name} scored ${score}% (${grade}) in ${subject} — ${testLabel}, Term ${term} ${year}.`;
         }
 
-        async function loadPhonesForStudents(studentIds) {
-            if (!supabaseClient || !isConnected || !studentIds.length) return;
-            const { data, error } = await supabaseClient.from('students').select('id, guardian_phone').in('id', studentIds);
-            if (error) { showToast('❌ Could not load phones: ' + error.message, true); return; }
-            phoneCache = {};
-            (data || []).forEach(s => { phoneCache[s.id] = s.guardian_phone || ''; });
-        }
+        // ===== ADMIN ONLY: LOAD STUDENTS FOR SMS =====
+        document.getElementById('adminLoadStudentsForSmsBtn').addEventListener('click', async function() {
+            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
+            const classId = document.getElementById('adminSmsClass').value;
+            const subject = document.getElementById('adminSmsSubject').value;
+            const term = document.getElementById('adminSmsTerm').value;
+            const year = document.getElementById('adminSmsYear').value;
+            const testType = document.getElementById('adminSmsTestType').value;
 
-        function collectEnteredScores() {
-            const rows = document.querySelectorAll('#resultsTableBody tr[data-student-id]');
-            const out = [];
-            rows.forEach(row => {
-                const studentId = row.dataset.studentId;
-                const name = row.querySelector('td:nth-child(2)')?.textContent?.trim() || 'Student';
-                const number = row.querySelector('td:nth-child(3)')?.textContent?.trim() || '';
-                const score = row.querySelector('.score-input')?.value?.trim();
-                const grade = row.querySelector('.grade-display')?.textContent?.trim() || '';
-                if (!score) return;
-                out.push({ student_id: studentId, student_name: name, student_number: number, score: parseInt(score, 10), grade });
+            if (!classId || !subject || !term || !year || !testType) {
+                showToast('⚠️ Select class, subject, term, year & test type', true);
+                return;
+            }
+
+            const candidates = new Set([String(classId)]);
+            const display = CLASS_CACHE[String(classId)];
+            if (display) candidates.add(display);
+
+            const { data: students, error } = await supabaseClient
+                .from('students')
+                .select('id, name, student_number, class, guardian_phone')
+                .in('class', [...candidates])
+                .order('name');
+
+            if (error) { showToast('❌ ' + error.message, true); return; }
+            if (!students || !students.length) {
+                document.getElementById('adminSmsPreview').innerHTML = '<p style="color:var(--ink-faint);">No students found in this class.</p>';
+                document.getElementById('adminSendSmsBtn').style.display = 'none';
+                return;
+            }
+
+            const ids = students.map(s => s.id);
+            const { data: results } = await supabaseClient
+                .from('results')
+                .select('student_id, score')
+                .in('student_id', ids)
+                .eq('subject', subject)
+                .eq('term', term)
+                .eq('year', year)
+                .eq('test_type', testType);
+
+            const resultsMap = {};
+            (results || []).forEach(r => resultsMap[r.student_id] = r);
+
+            adminSmsStudents = students.map(s => {
+                const r = resultsMap[s.id];
+                const score = r ? r.score : null;
+                const grade = score != null ? getGrade(parseInt(score)) : '-';
+                return {
+                    student_id: s.id,
+                    name: s.name,
+                    student_number: s.student_number,
+                    phone: s.guardian_phone || '',
+                    score: score,
+                    grade: grade
+                };
             });
-            return out;
-        }
 
-        async function sendResultsSMS() {
-            if (!currentUser || currentUser.role !== 'teacher') { showToast('🔒 Teacher login required', true); return; }
-            if (!supabaseClient || !isConnected) { showToast('⚠️ Database not connected', true); return; }
-            const subject = teacherSubject.value, term = teacherTerm.value, year = teacherYear.value, testType = teacherTestType.value;
-            if (!subject || !term || !year || !testType) { showToast('⚠️ Load a class first', true); return; }
-            const scores = collectEnteredScores();
-            if (!scores.length) { showToast('⚠️ No scores entered yet', true); return; }
-            await loadPhonesForStudents(scores.map(s => s.student_id));
+            const withPhoneAndScore = adminSmsStudents.filter(s => s.phone && s.score != null);
+            const withoutPhone = adminSmsStudents.filter(s => !s.phone);
+            const withoutScore = adminSmsStudents.filter(s => s.phone && s.score == null);
 
-            const items = []; const missing = [];
-            scores.forEach(s => {
-                const phone = phoneCache[s.student_id];
-                if (!phone) { missing.push(s.student_name); return; }
-                items.push({
-                    student_id: s.student_id, student_number: s.student_number, student_name: s.student_name,
-                    phone, message: buildSmsMessage({ name: s.student_name, subject, score: s.score, grade: s.grade, term, year, testType }),
-                    subject, term, year, test_type: testType
-                });
+            let html = `<div class="table-wrapper"><table><thead><tr><th>#</th><th>Name</th><th>Number</th><th>Guardian Phone</th><th>Score</th><th>Grade</th></tr></thead><tbody>`;
+            adminSmsStudents.forEach((s, i) => {
+                html += `<tr>
+                    <td>${i+1}</td>
+                    <td>${escapeHtml(s.name)}</td>
+                    <td>${escapeHtml(s.student_number)}</td>
+                    <td>${s.phone ? escapeHtml(formatPhoneDisplay(s.phone)) : '<span class="badge badge-danger">No Phone</span>'}</td>
+                    <td>${s.score != null ? s.score : '-'}</td>
+                    <td>${s.grade}</td>
+                </tr>`;
             });
-            if (!items.length) { showToast('⚠️ No students have guardian phones. Add phones in Admin → Learners Work first.', true); return; }
-            const msg = missing.length
-                ? `${missing.length} student(s) have no phone:\n${missing.slice(0,10).join(', ')}${missing.length>10?' …':''}\n\nSend to ${items.length} parent(s)?`
-                : `Send result SMS to ${items.length} parent(s)?\nSubject: ${subject} · Term ${term}, ${year} (${testType})`;
-            if (!confirm(msg)) return;
+            html += `</tbody></table></div>`;
 
-            const btn = sendResultsSmsBtn; const original = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sending ${items.length} SMS...`;
-            try {
-                const res = await fetch(`${SUPABASE_URL}/functions/v1/send-results-sms`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
-                    body: JSON.stringify({ items })
+            if (withoutPhone.length) {
+                html += `<p class="small" style="margin-top:8px; color:var(--oxblood);">${withoutPhone.length} student(s) have no guardian phone and will be skipped.</p>`;
+            }
+            if (withoutScore.length) {
+                html += `<p class="small" style="margin-top:4px; color:var(--gold-dark);">${withoutScore.length} student(s) have no score for this test and will be skipped.</p>`;
+            }
+
+            document.getElementById('adminSmsPreview').innerHTML = html;
+
+            const sendBtn = document.getElementById('adminSendSmsBtn');
+            if (withPhoneAndScore.length) {
+                sendBtn.style.display = 'inline-flex';
+                sendBtn.innerHTML = `<i class="fas fa-paper-plane"></i> Send SMS to ${withPhoneAndScore.length} parent(s) via Yoola`;
+            } else {
+                sendBtn.style.display = 'none';
+            }
+            showToast(`✅ ${students.length} students loaded · ${withPhoneAndScore.length} ready for SMS`);
+        });
+
+        // ===== ADMIN ONLY: SEND SMS VIA YOOLA =====
+        document.getElementById('adminSendSmsBtn').addEventListener('click', async function() {
+            if (!currentUser || currentUser.role !== 'admin') { showToast('🔒 Admin only', true); return; }
+            if (!YOOLA_API_KEY || YOOLA_API_KEY === 'YOUR_YOOLA_API_KEY') {
+                showToast('⚠️ Yoola API key not configured. Set YOOLA_API_KEY in the script.', true);
+                return;
+            }
+
+            const subject = document.getElementById('adminSmsSubject').value;
+            const term = document.getElementById('adminSmsTerm').value;
+            const year = document.getElementById('adminSmsYear').value;
+            const testType = document.getElementById('adminSmsTestType').value;
+
+            const eligible = adminSmsStudents.filter(s => s.phone && s.score != null);
+            if (!eligible.length) { showToast('⚠️ No eligible students with phone & score', true); return; }
+
+            if (!confirm(`Send result SMS to ${eligible.length} parent(s) via Yoola?\nSubject: ${subject} · Term ${term}, ${year}`)) return;
+
+            const btn = this;
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sending 0/${eligible.length}...`;
+
+            let sent = 0, failed = 0, skipped = 0;
+
+            for (let i = 0; i < eligible.length; i++) {
+                const s = eligible[i];
+                const phone = normalizeYoolaPhone(s.phone);
+                const message = buildSmsMessage({
+                    name: s.name, subject, score: s.score, grade: s.grade,
+                    term, year, testType
                 });
-                if (!res.ok) throw new Error(`SMS service ${res.status}: ${await res.text()}`);
-                const result = await res.json();
-                showToast(`✅ Sent: ${result.sent} · Failed: ${result.failed} · Skipped: ${result.skipped}`);
-                loadSmsLog();
-            } catch (err) { showToast('❌ ' + err.message, true); }
-            finally { btn.disabled = false; btn.innerHTML = original; }
-        }
+
+                let status = 'failed';
+                try {
+                    const res = await fetch(YOOLA_SEND_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            api_key: YOOLA_API_KEY,
+                            phone: phone,
+                            message: message,
+                            sender: YOOLA_SENDER
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && (data.status === 'success' || data.success === true || data.code === 200)) {
+                        status = 'sent'; sent++;
+                    } else {
+                        status = 'failed'; failed++;
+                    }
+                } catch (e) {
+                    status = 'failed'; failed++;
+                }
+
+                // Log to Supabase sms_logs table
+                try {
+                    await supabaseClient.from('sms_logs').insert({
+                        student_id: s.student_id,
+                        student_name: s.name,
+                        phone: phone,
+                        subject: subject,
+                        message: message,
+                        status: status,
+                        created_at: new Date().toISOString()
+                    });
+                } catch (e) {}
+
+                btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sending ${i + 1}/${eligible.length}...`;
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = original;
+            showToast(`✅ Sent: ${sent} · Failed: ${failed} · Skipped: ${skipped}`);
+            loadSmsLog();
+        });
 
         async function loadSmsLog() {
             const body = document.getElementById('smsLogTableBody');
@@ -1336,8 +1522,6 @@
             }
             body.innerHTML = data.map((r, i) => `<tr><td>${i+1}</td><td>${escapeHtml(r.student_name || '')}</td><td>${escapeHtml(formatPhoneDisplay(r.phone))}</td><td>${escapeHtml(r.subject || '')}</td><td><span class="badge ${r.status === 'sent' ? 'badge-success' : 'badge-danger'}">${r.status}</span></td><td>${new Date(r.created_at).toLocaleString()}</td></tr>`).join('');
         }
-
-        if (sendResultsSmsBtn) sendResultsSmsBtn.addEventListener('click', sendResultsSMS);
 
         viewResultsBtn.addEventListener('click', async function() {
             const num = studentNumber.value.trim(), term = studentTerm.value, year = studentYear.value;
